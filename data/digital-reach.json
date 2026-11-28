@@ -3,9 +3,9 @@
     {
       "country": "Indonesia",
       "countryCode": "ID",
-      "newUsers": 162,
-      "engagementRate": 0.5274102079395085,
-      "eventCount": 2895
+      "newUsers": 164,
+      "engagementRate": 0.5254237288135594,
+      "eventCount": 2901
     },
     {
       "country": "United States",
@@ -107,5 +107,5 @@
     }
   ],
   "realtime": [],
-  "generatedAt": "2026-11-28T11:23:06.700Z"
+  "generatedAt": "2026-11-28T18:59:57.528Z"
 }
