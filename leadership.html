@@ -101,6 +101,17 @@ main{max-width:1240px;margin:auto;padding:64px 24px 90px}.section-head{text-alig
 #recognitionStage>.recognition{display:block}
 #recognitionStage>.recognition[hidden]{display:none}
 
+
+/* Executive Leadership: slow continuous carousel */
+.leader-grid{display:block!important;position:relative;overflow:hidden!important;width:100%;padding:6px 0 22px;scroll-snap-type:none!important}
+.leadership-track{display:flex;align-items:stretch;gap:20px;width:max-content;will-change:transform;animation:gmtcLeadershipMarquee 100s linear infinite}
+.leadership-track:hover,.leader-grid:focus-within .leadership-track{animation-play-state:paused}
+.leadership-track .leader-card{flex:0 0 clamp(220px,22vw,280px);min-width:0;scroll-snap-align:none}
+@keyframes gmtcLeadershipMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:900px){.leadership-track{animation-duration:90s}.leadership-track .leader-card{flex-basis:78vw;max-width:340px}}
+@media(max-width:560px){.leader-grid{overflow:hidden!important}.leadership-track{gap:12px;animation-duration:82s}.leadership-track .leader-card{flex-basis:82vw;max-width:360px}}
+@media(prefers-reduced-motion:reduce){.leadership-track{animation:none;transform:none;overflow-x:auto}}
+
 </style>
 </head>
 <body>
@@ -109,12 +120,12 @@ main{max-width:1240px;margin:auto;padding:64px 24px 90px}.section-head{text-alig
 <main>
 <section id="executive">
 <div class="section-head"><div class="eyebrow">GMTC · LEADERSHIP</div><h2 data-id="Kepemimpinan Eksekutif" data-en="Executive Leadership">Executive Leadership</h2><p data-id="Tim kepemimpinan dan penggerak utama GMTC." data-en="The leadership team and key people driving GMTC forward.">Tim kepemimpinan dan penggerak utama GMTC.</p></div>
-<div class="leader-grid" id="leaderGrid">
+<div class="leader-grid" id="leaderGrid"><div class="leadership-track" id="leadershipTrack">
 <article class="leader-card"><div class="leader-photo"><img src="assets/leadership/leader-01.jpg" alt="Danni Hidayat" loading="eager"></div><div class="leader-body"><div class="role">FOUNDER & ARCHITECT OF GMTC SYSTEM</div><h3 class="signature-name">Jack D.</h3><div class="position">Head Coach and Player Development</div><p class="bio"><em>“GMTC adalah sebuah komunitas, bukan sebuah akademi. Tennis adalah relasi, bukan sebuah validasi. Orang tidak mungkin selamanya menjalani akademi, tapi tennis social dan fun match akan selamanya.”</em></p><div class="profile-divider"></div><div class="credential"><strong>PTR MEMBER</strong><span>PTR Level 1 Certification in Progress</span></div></div></article>
 <article class="leader-card"><div class="leader-photo"><img src="assets/leadership/leader-02.jpg" alt="Heru Bambang" loading="eager"></div><div class="leader-body"><div class="role">COMMUNITY LEADERSHIP</div><h3 class="signature-name">HERU BAMBANG</h3><div class="position">President of GMTC</div><p class="bio" data-id="Mantan Wakil Wali Kota Balikpapan, yang memberikan kepemimpinan strategis, pengawasan tata kelola, serta arah jangka panjang bagi pengembangan GMTC." data-en="Former Vice Mayor of Balikpapan, providing strategic leadership, governance oversight, and long-term direction for the development of GMTC.">Former Vice Mayor of Balikpapan, providing strategic leadership, governance oversight, and long-term direction for the development of GMTC.</p><div class="profile-divider"></div></div></article>
 <article class="leader-card"><div class="leader-photo"><img src="assets/leadership/leader-03.jpg" alt="Eed Junian Wiradhmana" loading="eager"></div><div class="leader-body"><div class="role"><em>Vice President of GMTC</em></div><h3 class="signature-name">Eed Junian Wiradhmana</h3><div class="position">Legal & Community Affairs</div><p class="bio">Manajer Tim Kejuaraan Provinsi (Kejurprov) Balikpapan 2026–2027.<br>Junior Athlete Tennis Gold Medalist.</p><div class="profile-divider"></div><div class="credential"><span>Ketua Dewan Pimpinan Daerah (DPD) Persatuan Jurnalis Indonesia (PJI) Kalimantan Timur.</span></div></div></article>
 <article class="leader-card"><div class="leader-photo"><img src="assets/leadership/leader-04.jpg" alt="Y. Lely Mualif" loading="eager"></div><div class="leader-body"><div class="role">FINANCE OPERATION DIRECTOR</div><h3 class="signature-name">Lala</h3><div class="position">Sponsorship and Player Engagement</div><p class="bio">Lala adalah seorang affiliator yang aktif membagikan berbagai rekomendasi produk melalui platform digital. Dengan ketertarikannya pada dunia digital dan kreativitas, Lala senang mengeksplorasi hal-hal baru dan berbagi rekomendasi menarik kepada audiensnya.<br><br>Di GMTC, Lala menjadi bagian dari komunitas yang memiliki semangat untuk menikmati olahraga tenis bersama.</p><div class="profile-divider"></div><div class="credential"><strong>USA-Alien Pros Ambassador</strong></div></div></article>
-</div>
+</div></div>
 </section>
 <section class="ptr-panel"><div><div class="ptr-mark">PROFESSIONAL AFFILIATION</div><h2>PTR Member</h2><div class="ptr-status">PTR LEVEL 1 CERTIFICATION IN PROGRESS</div></div><div class="ptr-copy"><p><strong>Professional Tennis Registry (PTR)</strong> adalah organisasi pendidikan dan sertifikasi profesional tenis yang berbasis di Amerika Serikat dan telah berdiri sejak 1976.</p><p>Menurut informasi resmi PTR, organisasinya memiliki lebih dari 20.000 anggota di 125 negara. Jalur sertifikasinya diakui secara internasional dan dirancang untuk mengembangkan kompetensi, metodologi pengajaran, serta standar profesional dalam pendidikan tenis.</p><p data-id="Sertifikasi dan pengakuan profesional tetap mengikuti persyaratan yang berlaku di setiap negara." data-en="Professional certification and recognition remain subject to the requirements applicable in each country.">Sertifikasi dan pengakuan profesional tetap mengikuti persyaratan yang berlaku di setiap negara.</p></div></section>
 <div class="recognition-stage" id="recognitionStage" aria-live="polite"></div>
@@ -152,6 +163,17 @@ function makeMemberCard(member){
  const caption=document.createElement("p");caption.textContent=member.caption;
  const meta=document.createElement("div");meta.className="member-meta";meta.textContent=member.group;
  info.append(name,caption,meta);card.append(photo,info);return card;
+}
+/* Duplicate the four executive profiles to create a seamless continuous loop. */
+const leadershipTrack=document.getElementById("leadershipTrack");
+if(leadershipTrack){
+ const originalCards=Array.from(leadershipTrack.children);
+ originalCards.forEach(card=>{
+  const clone=card.cloneNode(true);
+  clone.setAttribute("aria-hidden","true");
+  clone.querySelectorAll("img").forEach(img=>{img.loading="lazy";img.alt=""});
+  leadershipTrack.appendChild(clone);
+ });
 }
 for(const [key,members] of Object.entries(recognitionData)){
  const target=document.getElementById("carousel-"+key);
