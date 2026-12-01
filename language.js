@@ -73,12 +73,20 @@ function scheduleIndex(node){
 function mount(){
  if(document.getElementById("gmtcLanguageSwitch"))return;
  const css=document.createElement("style");
- css.textContent='#gmtcLanguageSwitch{position:fixed;right:22px;top:18px;z-index:10060;display:flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #aaa8;border-radius:22px;background:#080808d9;backdrop-filter:blur(8px);color:white;font:700 12px Arial;box-shadow:0 3px 14px #0005}#gmtcLanguageSwitch button{border:0;background:transparent;color:#ddd;padding:6px 8px;border-radius:16px;font:inherit;cursor:pointer}#gmtcLanguageSwitch button[aria-pressed=true]{background:#caa24c;color:#111}@media(max-width:700px){#gmtcLanguageSwitch{top:10px;right:10px}header{padding-right:110px!important}}';
+ css.textContent='#gmtcLanguageSwitch{position:fixed;right:22px;top:18px;z-index:10060;display:flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #aaa8;border-radius:22px;background:#080808d9;backdrop-filter:blur(8px);color:white;font:700 12px Arial;box-shadow:0 3px 14px #0005}#gmtcLanguageSwitch button{border:0;background:transparent;color:#ddd;padding:6px 8px;border-radius:16px;font:inherit;cursor:pointer}#gmtcLanguageSwitch button[aria-pressed=true]{background:#caa24c;color:#111}#gmtcMobileMenuButton,#gmtcMobileMenu{display:none}@media(max-width:900px){#gmtcLanguageSwitch{top:10px;right:10px}header{padding-right:110px!important}#gmtcMobileMenuButton{display:flex;position:fixed;z-index:10061;top:53px;right:18px;width:42px;height:36px;align-items:center;justify-content:center;border:1px solid #aaa9;border-radius:9px;background:#080808d9;color:#fff;font-size:22px;line-height:1;cursor:pointer}#gmtcMobileMenu{display:none;position:fixed;z-index:10060;top:96px;right:12px;width:min(260px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:8px;background:#101010f5;border:1px solid #9b7734;border-radius:12px;box-shadow:0 12px 32px #0008}#gmtcMobileMenu.open{display:block}#gmtcMobileMenu a{display:block;padding:13px 14px;color:#fff!important;text-decoration:none;font:700 12px Arial;letter-spacing:1px;border-bottom:1px solid #ffffff18}#gmtcMobileMenu a:last-child{border-bottom:0}#gmtcMobileMenu a:active{background:#302719;color:#e3bf73!important}}';
  document.head.appendChild(css);
  const el=document.createElement("div");el.id="gmtcLanguageSwitch";
  el.innerHTML='<button type="button" data-lang="id" aria-pressed="false">ID</button><span>|</span><button type="button" data-lang="en" aria-pressed="false">EN</button>';
  el.addEventListener("click",event=>{const button=event.target.closest("[data-lang]");if(button)set(button.dataset.lang)});
  document.body.appendChild(el);
+ const sourceNav=document.querySelector("header nav");
+ if(sourceNav){
+  const menu=document.createElement("div");menu.id="gmtcMobileMenu";menu.setAttribute("aria-label","Mobile navigation");
+  sourceNav.querySelectorAll("a").forEach(link=>{const item=link.cloneNode(true);item.addEventListener("click",()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false")});menu.appendChild(item)});
+  const toggle=document.createElement("button");toggle.id="gmtcMobileMenuButton";toggle.type="button";toggle.textContent="☰";toggle.setAttribute("aria-label","Open navigation menu");toggle.setAttribute("aria-expanded","false");
+  toggle.addEventListener("click",()=>{const open=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});
+  document.body.appendChild(menu);document.body.appendChild(toggle);
+ }
 }
 function set(next){
  lang=next==="en"?"en":"id";
