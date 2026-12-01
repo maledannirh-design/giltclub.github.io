@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMTC Leadership & Member Recognition</title>
+<meta name="description" content="Meet the GMTC leadership team and celebrate our community members, class participants and VVIP members.">
+<style>
+:root{--ink:#151515;--gold:#c6a15b;--muted:#777;--paper:#f5f5f3;--line:#e5e2dc;--dark:#090909}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.topbar{background:#080808;color:#fff;padding:20px clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #403522}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:19px}.back{font-size:13px;letter-spacing:1px;border:1px solid #8b7548;padding:11px 16px}
+.hero{background:radial-gradient(ellipse at center,#29251d 0%,#0b0b0b 70%);color:#fff;text-align:center;padding:76px 20px 68px;border-bottom:1px solid #3c3324}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:bold}.hero h1{font-size:clamp(32px,5vw,58px);margin:16px 0 12px;letter-spacing:1px}.hero p{max-width:720px;margin:0 auto;color:#d4d0c7;line-height:1.7;font-size:15px}
+main{max-width:1240px;margin:auto;padding:64px 24px 90px}.section-head{text-align:center;margin-bottom:34px}.section-head .eyebrow{color:#9b7734}.section-head h2{font-size:clamp(26px,3vw,38px);margin:10px 0}.section-head p{color:#666;line-height:1.6;margin:0 auto;max-width:700px}
+.leader-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.leader-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 7px 24px #0000000a}
+.leader-photo{height:270px;background:linear-gradient(135deg,#25221d,#a68a52);display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
+.leader-photo img{width:100%;height:100%;object-fit:cover;display:block}.photo-placeholder{font-size:12px;letter-spacing:2px;text-align:center;padding:18px;color:#f4e7c8}
+.leader-body{padding:22px}.role{font-size:10px;letter-spacing:2px;color:#a17b36;font-weight:bold;text-transform:uppercase}.leader-body h3{margin:9px 0 7px;font-size:21px}.position{font-size:13px;color:#8b1c2b;font-weight:bold;line-height:1.5;min-height:38px}.bio{font-size:13px;line-height:1.7;color:#666;margin:14px 0 0}
+.credential{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.credential strong{display:block;font-size:12px;color:#7a5b22;margin-bottom:5px}.credential span{font-size:12px;line-height:1.6;color:#555;display:block}
+.ptr-panel{margin:52px 0 76px;background:#101010;color:#fff;border:1px solid #6f5a31;border-radius:16px;padding:34px clamp(22px,4vw,52px);display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:center}
+.ptr-mark{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:bold}.ptr-panel h2{font-size:28px;margin:10px 0}.ptr-status{display:inline-block;border:1px solid var(--gold);color:#f1d69d;padding:9px 12px;font-size:12px;font-weight:bold;letter-spacing:.5px;margin-top:8px}.ptr-copy{font-size:13px;color:#d5d1c8;line-height:1.8}.ptr-copy p{margin:0 0 10px}
+.recognition{padding-top:20px;margin-top:20px}.recognition+.recognition{margin-top:70px}.recognition-title{text-align:center;margin-bottom:24px}.recognition-title .eyebrow{color:#9b7734}.recognition-title h2{font-size:clamp(24px,3vw,34px);margin:9px 0}.recognition-title p{color:#777;font-size:13px}
+.carousel-wrap{position:relative}.carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 2px 22px;scrollbar-width:thin;scrollbar-color:#b59a65 #e7e4dd}
+.member-card{flex:0 0 240px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;text-align:center;box-shadow:0 5px 18px #0000000a}
+.member-photo{aspect-ratio:1/1;height:auto;background:linear-gradient(135deg,#ddd8ce,#f7f5f0);display:flex;align-items:center;justify-content:center;color:#777;font-size:11px;letter-spacing:1px}
+.member-photo img{width:100%;height:100%;object-fit:cover;display:block}.member-info{padding:16px 16px 19px}.member-info h3{font-size:15px;margin:0 0 9px}.member-info p{font-size:12px;color:#777;line-height:1.6;margin:0}.member-meta{margin-top:10px;color:#a17b36;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.carousel-controls{display:flex;justify-content:center;gap:10px;margin-top:8px}.carousel-controls button{width:42px;height:42px;border-radius:50%;border:1px solid #b9a477;background:#fff;color:#5e4a25;font-size:19px;cursor:pointer}.carousel-controls button:hover{background:#111;color:#fff}
+.note{text-align:center;color:#777;font-size:11px;margin-top:12px}
+.footer{background:#090909;color:#aaa;text-align:center;padding:28px 20px;font-size:11px;letter-spacing:1px}.footer strong{color:var(--gold)}
+.subnav{display:flex;align-items:center;gap:22px}.subnav>a,.drop-trigger{font-size:11px;letter-spacing:1px;color:#eee;background:none;border:0;cursor:pointer}.drop{position:relative}.drop-menu{display:none;position:absolute;top:100%;left:0;min-width:190px;background:#111;border:1px solid #6f5a31;border-radius:8px;padding:8px;z-index:50}.drop-menu a{display:block;padding:10px;color:#eee;font-size:12px}.drop-menu a:hover{background:#29231a;color:var(--gold)}.drop:hover .drop-menu,.drop:focus-within .drop-menu{display:block}.leader-grid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:thin}.leader-card{flex:1 0 calc(25% - 16px);min-width:230px;scroll-snap-align:start}.leader-photo{height:250px}.leader-body{min-height:230px}.member-card{flex-basis:240px}.member-photo{height:190px}.carousel{scrollbar-width:thin}.drop-trigger:focus-visible,.subnav a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:900px){.leader-grid{display:flex}.leader-card{flex:0 0 min(78vw,310px)}.ptr-panel{grid-template-columns:1fr}.subnav{gap:10px}.subnav>a,.drop-trigger{font-size:9px}}
+@media(max-width:560px){.topbar{flex-wrap:wrap;gap:14px}.subnav{order:3;width:100%;justify-content:center}.back{font-size:10px;padding:9px 11px}.leader-card{flex-basis:82vw}.leader-photo{height:250px}.leader-body{min-height:210px}}
+@media(max-width:560px){.leader-grid{grid-template-columns:1fr 1fr;gap:10px}.leader-photo{height:190px}.leader-body{padding:14px}.leader-body h3{font-size:17px}.position{font-size:11px}.bio{font-size:12px}.member-card{flex-basis:205px}.member-photo{height:165px}.topbar{padding:16px 18px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html">GMTC · TENNIS CLUB</a><nav class="subnav"><a href="#executive">EXECUTIVE LEADERSHIP</a><div class="drop"><button type="button" class="drop-trigger">COACHES & MEMBERS ▾</button><div class="drop-menu"><a href="#coaches">Coaches</a><a href="#member-recognition">Member Recognition</a><a href="#vvip">VVIP Members</a><a href="#private-class">Private Class</a></div></div></nav><a class="back" href="./index.html" data-id="KEMBALI KE WEBSITE" data-en="BACK TO WEBSITE">KEMBALI KE WEBSITE</a></header>
+<section class="hero"><div class="eyebrow" data-id="IDENTITAS • KEPEMIMPINAN • KOMUNITAS" data-en="IDENTITY • LEADERSHIP • COMMUNITY">IDENTITAS • KEPEMIMPINAN • KOMUNITAS</div><h1 data-id="GMTC LEADERSHIP & RECOGNITION" data-en="GMTC LEADERSHIP & RECOGNITION">GMTC LEADERSHIP & RECOGNITION</h1><p data-id="Mengenal tim yang mengembangkan GMTC dan mengapresiasi para anggota yang menjadi bagian dari perjalanan komunitas." data-en="Meet the people building GMTC and celebrate the members who are part of our community journey.">Mengenal tim yang mengembangkan GMTC dan mengapresiasi para anggota yang menjadi bagian dari perjalanan komunitas.</p></section>
+<main>
+<section id="executive">
+<div class="section-head"><div class="eyebrow">GMTC · LEADERSHIP</div><h2 data-id="Executive Leadership" data-en="Executive Leadership">Executive Leadership</h2><p data-id="Tim kepemimpinan dan penggerak utama GMTC." data-en="The leadership team and key people driving GMTC forward.">Tim kepemimpinan dan penggerak utama GMTC.</p></div>
+<div class="leader-grid" id="leaderGrid">
+<article class="leader-card"><div class="leader-photo"><div class="photo-placeholder">UPLOAD LEADER 01<br>assets/leadership/leader-01.jpg</div></div><div class="leader-body"><div class="role">FOUNDER</div><h3>Nama Founder</h3><div class="position" data-id="Pendiri GMTC" data-en="Founder of GMTC">Pendiri GMTC</div><p class="bio" data-id="Deskripsi profil akan ditambahkan." data-en="Profile description will be added.">Deskripsi profil akan ditambahkan.</p><div class="credential"><strong>PTR MEMBER</strong><span>PTR Level 1 Certification in Progress</span></div></div></article>
+<article class="leader-card"><div class="leader-photo"><div class="photo-placeholder">UPLOAD LEADER 02<br>assets/leadership/leader-02.jpg</div></div><div class="leader-body"><div class="role">COMMUNITY LEADERSHIP</div><h3>Nama Ketua Komunitas</h3><div class="position" data-id="Ketua Komunitas" data-en="Community President">Ketua Komunitas</div><p class="bio" data-id="Deskripsi profil akan ditambahkan." data-en="Profile description will be added.">Deskripsi profil akan ditambahkan.</p></div></article>
+<article class="leader-card"><div class="leader-photo"><div class="photo-placeholder">UPLOAD LEADER 03<br>assets/leadership/leader-03.jpg</div></div><div class="leader-body"><div class="role">PLAYER DEVELOPMENT</div><h3>Nama Head of Coaching</h3><div class="position">Head of Coaching</div><p class="bio" data-id="Deskripsi profil akan ditambahkan." data-en="Profile description will be added.">Deskripsi profil akan ditambahkan.</p></div></article>
+<article class="leader-card"><div class="leader-photo"><div class="photo-placeholder">UPLOAD LEADER 04<br>assets/leadership/leader-04.jpg</div></div><div class="leader-body"><div class="role">OPERATIONS</div><h3>Nama Leadership 04</h3><div class="position" data-id="Jabatan akan dikonfirmasi" data-en="Position to be confirmed">Jabatan akan dikonfirmasi</div><p class="bio" data-id="Deskripsi profil akan ditambahkan." data-en="Profile description will be added.">Deskripsi profil akan ditambahkan.</p></div></article>
+</div>
+</section>
+<section class="ptr-panel"><div><div class="ptr-mark">PROFESSIONAL AFFILIATION</div><h2>PTR Member</h2><div class="ptr-status">PTR LEVEL 1 CERTIFICATION IN PROGRESS</div></div><div class="ptr-copy"><p><strong>Professional Tennis Registry (PTR)</strong> adalah organisasi pendidikan dan sertifikasi profesional tenis yang berbasis di Amerika Serikat dan telah berdiri sejak 1976.</p><p>Menurut informasi resmi PTR, organisasinya memiliki lebih dari 20.000 anggota di 125 negara. Jalur sertifikasinya diakui secara internasional dan dirancang untuk mengembangkan kompetensi, metodologi pengajaran, serta standar profesional dalam pendidikan tenis.</p><p data-id="Sertifikasi dan pengakuan profesional tetap mengikuti persyaratan yang berlaku di setiap negara." data-en="Professional certification and recognition remain subject to the requirements applicable in each country.">Sertifikasi dan pengakuan profesional tetap mengikuti persyaratan yang berlaku di setiap negara.</p></div></section>
+<section class="recognition" id="coaches"><div class="recognition-title"><div class="eyebrow">GMTC COMMUNITY</div><h2>Coaches</h2><p data-id="Kenali para coach dan fokus pengembangan masing-masing." data-en="Meet our coaches and their areas of player development.">Kenali para coach dan fokus pengembangan masing-masing.</p></div><div class="carousel-wrap"><div class="carousel" id="carousel-coaches"></div><div class="carousel-controls"><button type="button" data-target="carousel-coaches" data-dir="-1" aria-label="Previous">‹</button><button type="button" data-target="carousel-coaches" data-dir="1" aria-label="Next">›</button></div></div></section>
+<section class="recognition" id="member-recognition"><div class="recognition-title"><div class="eyebrow">GMTC COMMUNITY</div><h2>Member Recognition</h2><p data-id="Apresiasi untuk anggota dan perjalanan mereka bersama GMTC." data-en="Celebrating our members and their journey with GMTC.">Apresiasi untuk anggota dan perjalanan mereka bersama GMTC.</p></div>
+<div class="recognition" id="vvip"><div class="recognition-title"><h2>VVIP Members</h2><p data-id="Penghargaan untuk anggota VVIP GMTC." data-en="Recognition of GMTC VVIP members.">Penghargaan untuk anggota VVIP GMTC.</p></div><div class="carousel-wrap"><div class="carousel" id="carousel-vvip"></div><div class="carousel-controls"><button type="button" data-target="carousel-vvip" data-dir="-1" aria-label="Previous">‹</button><button type="button" data-target="carousel-vvip" data-dir="1" aria-label="Next">›</button></div></div><div class="note" data-id="* = Inactive" data-en="* = Inactive">* = Inactive</div></div>
+<div class="recognition" id="private-class"><div class="recognition-title"><h2>Private Class Members</h2><p data-id="Perjalanan belajar, batch kelas, dan pencapaian peserta." data-en="Learning journeys, class batches and participant milestones.">Perjalanan belajar, batch kelas, dan pencapaian peserta.</p></div><div class="carousel-wrap"><div class="carousel" id="carousel-private"></div><div class="carousel-controls"><button type="button" data-target="carousel-private" data-dir="-1" aria-label="Previous">‹</button><button type="button" data-target="carousel-private" data-dir="1" aria-label="Next">›</button></div></div></div>
+</section>
+</main>
+<footer class="footer"><strong>GMTC</strong> · GIRL IN LOVE TENNIS COMMUNITY · BALIKPAPAN, INDONESIA</footer>
+<script>
+/* MEMBER RECOGNITION DATA
+   Replace the image paths, names and captions below as member photos are supplied.
+   Use * at the end of a VVIP name to mark an inactive member.
+*/
+const recognitionData={
+ coaches:[
+  {name:"Coach Name 01",image:"assets/recognition/coaches/coach-01.jpg",caption:"Add coach profile, playing background and development focus here.",group:"GMTC Coach"},
+  {name:"Coach Name 02",image:"assets/recognition/coaches/coach-02.jpg",caption:"Add coach profile, playing background and development focus here.",group:"GMTC Coach"}
+ ],
+ private:[
+  {name:"Member Name 01",image:"assets/recognition/private-class/member-01.jpg",caption:"Add a short testimonial, achievement or class story.",group:"Private Class · Batch 01"},
+  {name:"Member Name 02",image:"assets/recognition/private-class/member-02.jpg",caption:"Add a short testimonial, achievement or class story.",group:"Private Class · Batch 02"}
+ ],
+ vvip:[
+  {name:"VVIP Member 01",image:"assets/recognition/vvip/member-01.jpg",caption:"Add member recognition note here.",group:"VVIP"},
+  {name:"VVIP Member 02*",image:"assets/recognition/vvip/member-02.jpg",caption:"Add member recognition note here.",group:"VVIP"}
+ ]
+};
+function makeMemberCard(member){
+ const card=document.createElement("article");card.className="member-card";
+ const photo=document.createElement("div");photo.className="member-photo";
+ const img=document.createElement("img");img.src=member.image;img.alt=member.name;img.loading="lazy";
+ img.onerror=()=>{img.remove();photo.textContent="PHOTO UPLOAD PENDING"};
+ photo.appendChild(img);
+ const info=document.createElement("div");info.className="member-info";
+ const name=document.createElement("h3");name.textContent=member.name;
+ const caption=document.createElement("p");caption.textContent=member.caption;
+ const meta=document.createElement("div");meta.className="member-meta";meta.textContent=member.group;
+ info.append(name,caption,meta);card.append(photo,info);return card;
+}
+for(const [key,members] of Object.entries(recognitionData)){
+ const target=document.getElementById("carousel-"+key);
+ members.forEach(member=>target.appendChild(makeMemberCard(member)));
+ let timer=null;
+ const step=()=>{if(target.scrollWidth<=target.clientWidth)return;const card=target.querySelector(".member-card");const amount=card?card.getBoundingClientRect().width+18:250;const end=target.scrollLeft+target.clientWidth>=target.scrollWidth-10;target.scrollTo({left:end?0:target.scrollLeft+amount,behavior:"smooth"})};
+ const start=()=>{if(timer)clearInterval(timer);timer=setInterval(step,4200)};
+ const stop=()=>{if(timer)clearInterval(timer);timer=null};
+ start();target.addEventListener("mouseenter",stop);target.addEventListener("mouseleave",start);target.addEventListener("touchstart",stop,{passive:true});target.addEventListener("touchend",start,{passive:true});
+}
+document.querySelectorAll(".carousel-controls button").forEach(button=>button.addEventListener("click",()=>{
+ const target=document.getElementById(button.dataset.target),card=target.querySelector(".member-card");if(!card)return;
+ target.scrollBy({left:(card.getBoundingClientRect().width+18)*Number(button.dataset.dir),behavior:"smooth"});
+}));
+function applyPageLanguage(language){
+ document.querySelectorAll("[data-id][data-en]").forEach(el=>el.textContent=el.dataset[language]||el.dataset.id);
+}
+function syncLanguage(){const language=window.GMTC_LANGUAGE?.current||"id";applyPageLanguage(language)}
+window.addEventListener("gmtc:languagechange",event=>applyPageLanguage(event.detail?.language||"id"));
+document.addEventListener("DOMContentLoaded",syncLanguage);
+setTimeout(syncLanguage,0);
+</script>
+<script src="./language.js"></script>
+</body></html>
