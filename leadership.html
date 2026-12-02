@@ -274,6 +274,7 @@ for(const key of Object.keys(recognitionData)){
  const track=scroller?.querySelector(".carousel-track");
  if(scroller&&track)startAutoScroll(scroller,track,12);
 }
+const recognitionIds={coaches:"coaches",vvip:"vvip","private-class":"private"};
 function selectRecognition(key,scroll=true){
  const section=categories[key];if(!section||!stage)return;
  stage.replaceChildren(section);
@@ -281,15 +282,29 @@ function selectRecognition(key,scroll=true){
  const scroller=section.querySelector(".carousel");
  const track=scroller?.querySelector(".carousel-track");
  if(scroller&&track)startAutoScroll(scroller,track,12);
+ const sectionId=({coaches:"coaches",vvip:"vvip",private:"private-class"})[key];
+ if(sectionId&&location.hash!=="#"+sectionId)history.replaceState(null,"","#"+sectionId);
  document.querySelectorAll(".drop-menu a[data-recognition]").forEach(link=>{
   if(link.dataset.recognition===key)link.setAttribute("aria-current","true");
   else link.removeAttribute("aria-current");
  });
  if(scroll)stage.scrollIntoView({behavior:"smooth",block:"start"});
 }
+window.gmtcSelectRecognition=selectRecognition;
+function navigateLeadershipHash(hash,scroll=true){
+ const id=(hash||"").replace(/^#/,"");
+ const key=recognitionIds[id];
+ if(key){selectRecognition(key,scroll);return true}
+ if(id==="executive"){
+  const target=document.getElementById("executive");
+  if(target&&scroll)target.scrollIntoView({behavior:"smooth",block:"start"});
+  return !!target;
+ }
+ return false;
+}
 document.querySelectorAll(".drop-menu a[href^='#']").forEach(link=>{
  const id=link.getAttribute("href").slice(1);
- const key=({coaches:"coaches",vvip:"vvip","private-class":"private"})[id];
+ const key=recognitionIds[id];
  if(!key)return;
  link.dataset.recognition=key;
  link.addEventListener("click",event=>{
@@ -297,6 +312,16 @@ document.querySelectorAll(".drop-menu a[href^='#']").forEach(link=>{
   document.querySelector(".drop-menu")?.classList.remove("open");
  });
 });
+/* Support direct links such as /leadership.html#vvip as well as in-page navigation. */
+function applyInitialLeadershipHash(){
+ if(location.hash)navigateLeadershipHash(location.hash,true);
+}
+if(document.readyState==="loading"){
+ document.addEventListener("DOMContentLoaded",()=>setTimeout(applyInitialLeadershipHash,0),{once:true});
+}else{
+ setTimeout(applyInitialLeadershipHash,0);
+}
+window.addEventListener("hashchange",()=>navigateLeadershipHash(location.hash,true));
 document.querySelectorAll(".carousel-controls button").forEach(button=>{
  button.addEventListener("click",()=>{
   const scroller=document.getElementById(button.dataset.target);

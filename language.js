@@ -103,7 +103,24 @@ function mount(){
   sourceNav.querySelectorAll("a").forEach(link=>{
    const item=link.cloneNode(true);
    item.removeAttribute("aria-current");
-   item.addEventListener("click",()=>closeMobileMenu());
+   item.addEventListener("click",event=>{
+    const hash=item.getAttribute("href")||"";
+    const sectionId=hash.startsWith("#")?hash.slice(1):"";
+    const galleryKey=({coaches:"coaches",vvip:"vvip","private-class":"private"})[sectionId];
+    if(galleryKey){
+     event.preventDefault();
+     if(typeof window.gmtcSelectRecognition==="function"){
+      window.gmtcSelectRecognition(galleryKey,true);
+     }else{
+      const target=document.getElementById(sectionId);
+      if(target){target.hidden=false;target.scrollIntoView({behavior:"smooth",block:"start"})}
+     }
+    }else if(sectionId){
+     const target=document.getElementById(sectionId);
+     if(target){event.preventDefault();history.replaceState(null,"","#"+sectionId);target.scrollIntoView({behavior:"smooth",block:"start"})}
+    }
+    closeMobileMenu();
+   });
    menu.appendChild(item);
   });
   const toggle=document.createElement("button");toggle.id="gmtcMobileMenuButton";toggle.type="button";toggle.textContent="☰";
