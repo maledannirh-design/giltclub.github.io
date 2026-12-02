@@ -112,6 +112,37 @@ main{max-width:1240px;margin:auto;padding:64px 24px 90px}.section-head{text-alig
 @media(max-width:560px){.leader-grid{overflow:hidden!important}.leadership-track{gap:12px;animation-duration:82s}.leadership-track .leader-card{flex-basis:82vw;max-width:360px}}
 @media(prefers-reduced-motion:reduce){.leadership-track{animation:none;transform:none;overflow-x:auto}}
 
+
+/* Native horizontal scrolling + continuous auto-scroll.
+   Visitors can swipe/drag at any time; auto motion pauses during interaction. */
+.leader-grid,.recognition-stage .carousel{
+ display:block!important;position:relative;overflow-x:auto!important;overflow-y:hidden!important;
+ scroll-behavior:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+ -ms-overflow-style:none;touch-action:pan-x;overscroll-behavior-x:contain;cursor:grab;
+}
+.leader-grid::-webkit-scrollbar,.recognition-stage .carousel::-webkit-scrollbar{display:none}
+.leader-grid:active,.recognition-stage .carousel:active{cursor:grabbing}
+.leadership-track,.recognition-stage .carousel-track{
+ display:flex!important;align-items:stretch;width:max-content!important;gap:18px;
+ animation:none!important;transform:none!important;will-change:auto;
+}
+.leadership-track .leader-card{flex:0 0 clamp(220px,22vw,280px);scroll-snap-align:start}
+.recognition-stage .carousel{padding:8px 2px 22px!important}
+.recognition-stage .carousel-track .member-card{flex:0 0 240px;scroll-snap-align:start}
+@media(max-width:900px){
+ .leader-grid,.recognition-stage .carousel{-webkit-overflow-scrolling:touch}
+ .leadership-track .leader-card{flex-basis:78vw;max-width:340px}
+}
+@media(max-width:560px){
+ .leadership-track{gap:12px}
+ .leadership-track .leader-card{flex-basis:82vw;max-width:360px}
+ .recognition-stage .carousel-track{gap:14px}
+ .recognition-stage .carousel-track .member-card{flex-basis:min(76vw,260px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .leader-grid,.recognition-stage .carousel{scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -164,13 +195,12 @@ function makeMemberCard(member){
  const meta=document.createElement("div");meta.className="member-meta";meta.textContent=member.group;
  info.append(name,caption,meta);card.append(photo,info);return card;
 }
-/* Duplicate the four executive profiles to create a seamless continuous loop. */
+/* Duplicate cards for a seamless auto-scroll loop while preserving native manual scrolling. */
 const leadershipTrack=document.getElementById("leadershipTrack");
 if(leadershipTrack){
- const originalCards=Array.from(leadershipTrack.children);
- originalCards.forEach(card=>{
-  const clone=card.cloneNode(true);
-  clone.setAttribute("aria-hidden","true");
+ const originals=Array.from(leadershipTrack.children);
+ originals.forEach(card=>{
+  const clone=card.cloneNode(true);clone.setAttribute("aria-hidden","true");
   clone.querySelectorAll("img").forEach(img=>{img.loading="lazy";img.alt=""});
   leadershipTrack.appendChild(clone);
  });
@@ -180,8 +210,11 @@ for(const [key,members] of Object.entries(recognitionData)){
  if(!target)continue;
  const track=document.createElement("div");track.className="carousel-track";
  members.forEach(member=>track.appendChild(makeMemberCard(member)));
- /* Duplicate cards create a seamless, continuous marquee loop. */
- members.forEach(member=>{const clone=makeMemberCard(member);clone.setAttribute("aria-hidden","true");track.appendChild(clone)});
+ members.forEach(member=>{
+  const clone=makeMemberCard(member);clone.setAttribute("aria-hidden","true");
+  clone.querySelectorAll("img").forEach(img=>img.alt="");
+  track.appendChild(clone);
+ });
  target.replaceChildren(track);
 }
 const stage=document.getElementById("recognitionStage");
@@ -190,12 +223,64 @@ const categories={
  vvip:document.getElementById("vvip"),
  private:document.getElementById("private-class")
 };
+const autoScrollers=new WeakMap();
+function startAutoScroll(scroller,track,speed=14){
+ if(!scroller||!track)return;
+ const previous=autoScrollers.get(scroller);
+ if(previous)cancelAnimationFrame(previous.frame);
+ let paused=false,dragging=false,startX=0,startLeft=0,lastTime=0,resumeTimer=null,frame=0;
+ const pause=()=>{
+  paused=true;clearTimeout(resumeTimer);
+  resumeTimer=setTimeout(()=>{paused=false;lastTime=0},2200);
+ };
+ if(!scroller.dataset.manualScrollReady){
+  scroller.dataset.manualScrollReady="true";
+  scroller.addEventListener("pointerdown",event=>{
+   pause();
+   if(event.pointerType==="mouse"&&event.button===0){
+    dragging=true;startX=event.clientX;startLeft=scroller.scrollLeft;
+    scroller.setPointerCapture?.(event.pointerId);
+   }
+  });
+  scroller.addEventListener("pointermove",event=>{
+   if(dragging){scroller.scrollLeft=startLeft-(event.clientX-startX);pause()}
+  });
+  const stopDrag=()=>{if(dragging){dragging=false;pause()}};
+  scroller.addEventListener("pointerup",stopDrag);
+  scroller.addEventListener("pointercancel",stopDrag);
+  scroller.addEventListener("wheel",pause,{passive:true});
+  scroller.addEventListener("keydown",pause);
+ }
+ const loop=now=>{
+  if(!scroller.isConnected){return}
+  if(!lastTime)lastTime=now;
+  const delta=Math.min(50,now-lastTime);lastTime=now;
+  const half=track.scrollWidth/2;
+  if(!paused&&!dragging&&half>0&&scroller.clientWidth>0){
+   scroller.scrollLeft+=speed*delta/1000;
+   if(scroller.scrollLeft>=half)scroller.scrollLeft-=half;
+  }
+  frame=requestAnimationFrame(loop);
+ };
+ frame=requestAnimationFrame(loop);
+ autoScrollers.set(scroller,{frame});
+}
+if(leadershipTrack){
+ const scroller=document.getElementById("leaderGrid");
+ startAutoScroll(scroller,leadershipTrack,13);
+}
+for(const key of Object.keys(recognitionData)){
+ const scroller=document.getElementById("carousel-"+key);
+ const track=scroller?.querySelector(".carousel-track");
+ if(scroller&&track)startAutoScroll(scroller,track,12);
+}
 function selectRecognition(key,scroll=true){
  const section=categories[key];if(!section||!stage)return;
- /* Move the original gallery into the display stage.
-    This preserves unique element IDs and existing event listeners. */
  stage.replaceChildren(section);
  section.hidden=false;
+ const scroller=section.querySelector(".carousel");
+ const track=scroller?.querySelector(".carousel-track");
+ if(scroller&&track)startAutoScroll(scroller,track,12);
  document.querySelectorAll(".drop-menu a[data-recognition]").forEach(link=>{
   if(link.dataset.recognition===key)link.setAttribute("aria-current","true");
   else link.removeAttribute("aria-current");
@@ -208,18 +293,16 @@ document.querySelectorAll(".drop-menu a[href^='#']").forEach(link=>{
  if(!key)return;
  link.dataset.recognition=key;
  link.addEventListener("click",event=>{
-  event.preventDefault();
-  selectRecognition(key,true);
+  event.preventDefault();selectRecognition(key,true);
   document.querySelector(".drop-menu")?.classList.remove("open");
  });
 });
 document.querySelectorAll(".carousel-controls button").forEach(button=>{
  button.addEventListener("click",()=>{
-  const key=button.dataset.target.replace("carousel-","");
-  const track=document.querySelector("#"+button.dataset.target+" .carousel-track");
-  if(!track)return;
-  track.style.animationDirection=button.dataset.dir==="1"?"normal":"reverse";
-  track.style.animationPlayState="running";
+  const scroller=document.getElementById(button.dataset.target);
+  if(!scroller)return;
+  const direction=button.dataset.dir==="1"?1:-1;
+  scroller.scrollBy({left:direction*260,behavior:"smooth"});
  });
 });
 function applyPageLanguage(language){
