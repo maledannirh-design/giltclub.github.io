@@ -143,6 +143,51 @@ main{max-width:1240px;margin:auto;padding:64px 24px 90px}.section-head{text-alig
  .leader-grid,.recognition-stage .carousel{scroll-behavior:auto!important}
 }
 
+
+/* Unified carousel interaction: JS controls the slow motion; native overflow stays swipeable. */
+#leaderGrid,.recognition-stage .carousel{
+ display:block!important;position:relative;overflow-x:auto!important;overflow-y:hidden!important;
+ scroll-behavior:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;
+ touch-action:pan-x;overscroll-behavior-x:contain;cursor:grab;-webkit-overflow-scrolling:touch;
+}
+#leaderGrid::-webkit-scrollbar,.recognition-stage .carousel::-webkit-scrollbar{display:none}
+#leaderGrid:active,.recognition-stage .carousel:active{cursor:grabbing}
+#leadershipTrack,.recognition-stage .carousel-track{
+ display:flex!important;flex-flow:row nowrap!important;align-items:stretch;width:max-content!important;
+ max-width:none!important;transform:none!important;animation:none!important;will-change:auto!important;
+}
+#leadershipTrack .leader-card{flex:0 0 clamp(220px,22vw,280px)!important;scroll-snap-align:start}
+.recognition-stage .carousel-track .member-card{flex:0 0 240px!important;scroll-snap-align:start}
+.leader-card,.member-card{cursor:zoom-in}
+@media(max-width:900px){#leadershipTrack .leader-card{flex-basis:78vw!important;max-width:340px}}
+@media(max-width:560px){
+ #leadershipTrack{gap:12px!important}
+ #leadershipTrack .leader-card{flex-basis:82vw!important;max-width:360px}
+ .recognition-stage .carousel-track{gap:14px!important}
+ .recognition-stage .carousel-track .member-card{flex-basis:min(76vw,260px)!important}
+}
+/* Full-screen profile viewer: image and its matching profile text stay together. */
+#gmtcProfileLightbox{position:fixed;inset:0;z-index:11000;display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(0,0,0,.91);backdrop-filter:blur(7px)}
+#gmtcProfileLightbox.open{display:flex}
+#gmtcProfileLightbox .gmtc-lightbox-panel{position:relative;width:min(900px,100%);max-height:100%;overflow:auto;background:#f8f8f5;color:#171717;border:1px solid #a8894d;border-radius:16px;box-shadow:0 24px 80px #0009}
+#gmtcProfileLightbox .gmtc-lightbox-close{position:sticky;top:10px;float:right;z-index:2;margin:10px 10px -48px 0;width:40px;height:40px;border:1px solid #bda66f;border-radius:50%;background:#111;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+#gmtcProfileLightbox .gmtc-lightbox-image-wrap{width:100%;height:min(62vh,620px);display:flex;align-items:center;justify-content:center;background:#111;padding:12px;box-sizing:border-box}
+#gmtcProfileLightbox .gmtc-lightbox-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+#gmtcProfileLightbox .gmtc-lightbox-copy{padding:22px clamp(18px,4vw,38px) 30px}
+#gmtcProfileLightbox .gmtc-lightbox-copy .gmtc-lightbox-eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#947337;font-weight:700}
+#gmtcProfileLightbox .gmtc-lightbox-copy h2{font-size:clamp(21px,4vw,30px);margin:8px 0}
+#gmtcProfileLightbox .gmtc-lightbox-copy p{font-size:14px;line-height:1.75;color:#555;margin:8px 0}
+#gmtcProfileLightbox .gmtc-lightbox-copy .gmtc-lightbox-meta{font-size:11px;letter-spacing:1px;color:#96743b;text-transform:uppercase}
+body.gmtc-lightbox-open{overflow:hidden}
+@media(max-width:560px){
+ #gmtcProfileLightbox{padding:10px}
+ #gmtcProfileLightbox .gmtc-lightbox-panel{width:100%;max-height:100%;border-radius:12px}
+ #gmtcProfileLightbox .gmtc-lightbox-image-wrap{height:54dvh;min-height:220px;padding:8px}
+ #gmtcProfileLightbox .gmtc-lightbox-copy{padding:17px 16px 22px}
+ #gmtcProfileLightbox .gmtc-lightbox-copy p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#leaderGrid,.recognition-stage .carousel{scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -329,6 +374,59 @@ document.querySelectorAll(".carousel-controls button").forEach(button=>{
   const direction=button.dataset.dir==="1"?1:-1;
   scroller.scrollBy({left:direction*260,behavior:"smooth"});
  });
+});
+/* Profile lightbox: open the clicked card with its own photo and description. */
+const profileLightbox=document.createElement("div");
+profileLightbox.id="gmtcProfileLightbox";
+profileLightbox.setAttribute("role","dialog");
+profileLightbox.setAttribute("aria-modal","true");
+profileLightbox.setAttribute("aria-label","Member profile");
+profileLightbox.innerHTML='<div class="gmtc-lightbox-panel" role="document"><button class="gmtc-lightbox-close" type="button" aria-label="Close profile">×</button><div class="gmtc-lightbox-image-wrap"><img class="gmtc-lightbox-image" alt=""></div><div class="gmtc-lightbox-copy"><div class="gmtc-lightbox-eyebrow"></div><h2></h2><div class="gmtc-lightbox-description"></div><div class="gmtc-lightbox-meta"></div></div></div>';
+document.body.appendChild(profileLightbox);
+const lightboxImage=profileLightbox.querySelector(".gmtc-lightbox-image");
+const lightboxTitle=profileLightbox.querySelector("h2");
+const lightboxEyebrow=profileLightbox.querySelector(".gmtc-lightbox-eyebrow");
+const lightboxDescription=profileLightbox.querySelector(".gmtc-lightbox-description");
+const lightboxMeta=profileLightbox.querySelector(".gmtc-lightbox-meta");
+let lightboxReturnFocus=null;
+function closeProfileLightbox(){
+ profileLightbox.classList.remove("open");document.body.classList.remove("gmtc-lightbox-open");
+ lightboxImage.removeAttribute("src");if(lightboxReturnFocus?.focus)lightboxReturnFocus.focus();
+}
+function openProfileLightbox(card){
+ const image=card.querySelector("img");if(!image)return;
+ lightboxReturnFocus=card;
+ lightboxImage.src=image.currentSrc||image.src;lightboxImage.alt=image.alt||"";
+ const role=card.querySelector(".role");
+ const position=card.querySelector(".position");
+ const bio=card.querySelector(".bio");
+ const credential=card.querySelector(".credential");
+ const group=card.querySelector(".member-meta");
+ const memberCaption=card.querySelector(".member-info p");
+ const title=card.querySelector("h3");
+ lightboxEyebrow.textContent=role?.textContent.trim()||position?.textContent.trim()||group?.textContent.trim()||"GMTC COMMUNITY";
+ lightboxTitle.textContent=title?.textContent.trim()||image.alt||"GMTC Member";
+ lightboxDescription.replaceChildren();
+ const paragraphs=[bio?.innerText,position?.innerText,memberCaption?.innerText].filter(Boolean);
+ paragraphs.forEach(text=>{
+  const p=document.createElement("p");p.textContent=text.trim();lightboxDescription.appendChild(p);
+ });
+ if(credential){
+  const p=document.createElement("p");p.textContent=credential.innerText.trim();lightboxDescription.appendChild(p);
+ }
+ lightboxMeta.textContent=group?.textContent.trim()||"";
+ profileLightbox.classList.add("open");document.body.classList.add("gmtc-lightbox-open");
+ profileLightbox.querySelector(".gmtc-lightbox-close").focus();
+}
+document.querySelector("main")?.addEventListener("click",event=>{
+ const card=event.target.closest(".leader-card,.member-card");
+ if(!card||!card.querySelector("img"))return;
+ event.preventDefault();openProfileLightbox(card);
+});
+profileLightbox.querySelector(".gmtc-lightbox-close").addEventListener("click",closeProfileLightbox);
+profileLightbox.addEventListener("click",event=>{if(event.target===profileLightbox)closeProfileLightbox()});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&profileLightbox.classList.contains("open"))closeProfileLightbox();
 });
 function applyPageLanguage(language){
  document.querySelectorAll("[data-id][data-en]").forEach(el=>el.textContent=el.dataset[language]||el.dataset.id);
