@@ -79,10 +79,12 @@ function mount(){
  #gmtcLanguageSwitch button[aria-pressed=true]{background:#caa24c;color:#111}
  #gmtcMobileMenuButton,#gmtcMobileMenu{display:none}
  @media(max-width:900px){
-  #gmtcLanguageSwitch{top:10px;right:10px}
-  header{padding-right:110px!important}
+  #gmtcLanguageSwitch{top:10px;right:54px;width:70px;height:36px;box-sizing:border-box;justify-content:center;padding:3px 5px}
+  #gmtcLanguageSwitch button{padding:5px 6px}
+  header{padding-right:270px!important}
   header nav{display:none!important}
-  #gmtcMobileMenuButton{display:flex;position:fixed;z-index:10062;top:53px;right:12px;width:42px;height:36px;align-items:center;justify-content:center;border:1px solid #aaa9;border-radius:9px;background:#080808ed;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+  .login-btn,.back{position:fixed!important;top:10px!important;right:130px!important;z-index:10063!important;width:116px;min-width:0;box-sizing:border-box;padding:10px 5px!important;margin:0!important;text-align:center!important;white-space:nowrap;font-size:10px!important;line-height:14px!important}
+  #gmtcMobileMenuButton{display:flex;position:fixed;z-index:10062;top:10px;right:10px;width:38px;height:36px;align-items:center;justify-content:center;border:1px solid #aaa9;border-radius:9px;background:#080808ed;color:#fff;font-size:22px;line-height:1;cursor:pointer}
   #gmtcMobileMenu{display:none;position:fixed;z-index:10061;top:96px;right:12px;width:min(280px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:8px;background:#101010f7;border:1px solid #9b7734;border-radius:12px;box-shadow:0 12px 32px #0009;pointer-events:auto}
   #gmtcMobileMenu.open{display:block}
   #gmtcMobileMenu a{display:block;padding:13px 14px;color:#fff!important;text-decoration:none;font:700 12px Arial;letter-spacing:1px;border-bottom:1px solid #ffffff18;cursor:pointer}
