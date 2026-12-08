@@ -221,8 +221,6 @@ const recognitionData={
   {name:"Coach Name 02",image:"assets/recognition/coaches/coach-02.jpg",caption:"Add coach profile, playing background and development focus here.",group:"GMTC Coach"}
  ],
  private:[
-  {name:"Member Name 01",image:"assets/recognition/private-class/member-01.jpg",caption:"Add a short testimonial, achievement or class story.",group:"Private Class · Batch 01"},
-  {name:"Member Name 02",image:"assets/recognition/private-class/member-02.jpg",caption:"Add a short testimonial, achievement or class story.",group:"Private Class · Batch 02"},
   {name:"Yohana H",image:"assets/recognition/private-class/yohana-h.jpg",caption:"Hidup sudah susah jangan bikin runyam",group:"Private Class · Batch 01"}
  ],
  vvip:[
@@ -256,11 +254,14 @@ for(const [key,members] of Object.entries(recognitionData)){
  if(!target)continue;
  const track=document.createElement("div");track.className="carousel-track";
  members.forEach(member=>track.appendChild(makeMemberCard(member)));
- members.forEach(member=>{
-  const clone=makeMemberCard(member);clone.setAttribute("aria-hidden","true");
-  clone.querySelectorAll("img").forEach(img=>img.alt="");
-  track.appendChild(clone);
- });
+ /* A single profile must not be cloned: that would show the same person twice. */
+ if(members.length>1){
+  members.forEach(member=>{
+   const clone=makeMemberCard(member);clone.setAttribute("aria-hidden","true");
+   clone.querySelectorAll("img").forEach(img=>img.alt="");
+   track.appendChild(clone);
+  });
+ }
  target.replaceChildren(track);
 }
 const stage=document.getElementById("recognitionStage");
