@@ -217,8 +217,12 @@ body.gmtc-lightbox-open{overflow:hidden}
 */
 const recognitionData={
  coaches:[
-  {name:"Coach Name 01",image:"assets/recognition/coaches/coach-01.jpg",caption:"Add coach profile, playing background and development focus here.",group:"GMTC Coach"},
-  {name:"Coach Name 02",image:"assets/recognition/coaches/coach-02.jpg",caption:"Add coach profile, playing background and development focus here.",group:"GMTC Coach"}
+  {
+  name: "Coach Jack",
+  image: "assets/recognition/coaches/coach-01.jpg",
+  caption: "PTR Membership No.: [167157]\nPTR Level 1 Certification in Progress\nProfessional Tennis Registry (USA)",
+  group: "GMTC Coach"
+  },
  ],
  private:[
   {name:"Yohana H",image:"assets/recognition/private-class/yohana-h.jpg",caption:"Hidup sudah susah jangan bikin runyam",group:"Private Class · Batch 01"}
@@ -227,6 +231,7 @@ const recognitionData={
   {name:"Elisa Fransisca",image:"assets/recognition/vvip/Elisa_Fransisca.jpg",caption:"It's okay not to be okay — but tennis, always.",group:"VVIP"}
  ]
 };
+ 
 function makeMemberCard(member){
  const card=document.createElement("article");card.className="member-card";
  const photo=document.createElement("div");photo.className="member-photo";
