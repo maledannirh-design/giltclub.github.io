@@ -9078,7 +9078,7 @@ function openTrainingPackageModal(){
         ${pkg.billingType==="monthly" ? `
         <div class="training-jersey-box">
           <div class="training-jersey-title">SPECIAL 3 MONTHS CLASS PROGRAM</div>
-          <div style="font-size:11px;color:#59685c">Monthly rate: Rp ${pkg.monthlyRate.toLocaleString("id-ID")} · Duration: 3 months</div>
+          <div style="font-size:11px;color:#59685c">${pkg.monthNumber ? ["1st","2nd","3rd"][pkg.monthNumber-1]+" Month Donation" : "Monthly Donation"}: Rp ${pkg.monthlyRate.toLocaleString("id-ID")} · 3 hours per session</div>
         </div>` : `
         <div class="training-jersey-box">
           <div class="training-jersey-title">FREE GMTC CLUB JERSEY</div>
@@ -9138,7 +9138,7 @@ function openTrainingPackageModal(){
         "INVOICE: "+invoice.number,"Nama: "+details.fullName,"Alamat: "+details.address,"Email: "+details.email,
         "Nomor HP: "+details.phone,
         ...(pkg.billingType==="monthly"
-          ? ["Program: Special 3 Months Class Program","Rate per month: Rp "+pkg.monthlyRate.toLocaleString("id-ID"),"Duration: 3 months","Total paid: Rp "+pkg.amount.toLocaleString("id-ID")]
+          ? ["Program: Special 3 Months Class Program","Class: Intermediate Class 03",...(pkg.monthNumber ? ["Invoice month: "+pkg.monthNumber] : []),"Monthly donation: Rp "+pkg.monthlyRate.toLocaleString("id-ID"),"Duration: 3 months · 3 hours per session","Amount paid: Rp "+pkg.amount.toLocaleString("id-ID")]
           : ["Kelas: "+item.label+" — "+item.title,"Paket: "+pkg.label,"Venue: "+pkg.venueLabel,"Jumlah meet: "+pkg.meets,"Total dibayar: Rp "+pkg.amount.toLocaleString("id-ID"),"Bonus jersey: "+jersey.type,"Ukuran jersey: "+jersey.size]),
         "",
         "Mohon konfirmasi pembayaran dan pendaftaran saya. Terima kasih."
