@@ -4217,6 +4217,7 @@ display:block;
 .training-special-month-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
 .training-special-month-actions button{flex:1;min-width:145px}
 .training-special-invoice-footer{max-width:760px;margin:18px auto;color:#c7d2c8;font-size:11px}
+.training-package-features{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(160,190,165,.2);font-size:10px;gap:6px}
 .training-plan-features{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px;font-size:12px;color:#dedede}
 .training-plan-features li:before{content:"✓";color:#8ec4ff;font-weight:700;margin-right:9px}
 .training-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
@@ -8732,6 +8733,7 @@ function openTrainingPackageModal(){
                     </button>
                   </div>
                   <span class="training-package-meets">${pkg.meets} × MEET</span>
+                  <ul class="training-plan-features training-package-features"><li>Maximum 4 participants</li><li>2 hours per session</li><li>Learning module every session</li></ul>
                 </div>`).join("")}
               ${classId==="class03" ? `
                 <div class="training-package-option training-special-option">
@@ -8740,7 +8742,7 @@ function openTrainingPackageModal(){
                     <span>MONTHLY DONATION — YOU CHOOSE</span>
                     <b>Rp 300.000+</b>
                     <small>PER MONTH · 3 SEPARATE INVOICES</small>
-                    <small>INTERMEDIATE CLASS 03 · 6 PARTICIPANTS · 3 HOURS / SESSION</small>
+                    <small>INTERMEDIATE CLASS 03 · 6 PARTICIPANTS · 2 HOURS / SESSION</small>
                   </div>
                   <div class="training-special-action-row">
                     <button type="button" class="training-special-book" data-training-special="3-months" ${GMTC_SPECIAL_3M_FULL.toLowerCase()==="yes" ? "disabled" : ""}>
@@ -8750,7 +8752,6 @@ function openTrainingPackageModal(){
                   </div>
                 </div>` : ""}
             </div>
-            <ul class="training-plan-features"><li>Maximum 4 participants</li><li>2 hours per meet</li><li>Learning module every meet</li></ul>
           </article>`).join("")}
       </div>`;
     stage.querySelectorAll("[data-training-package][data-training-venue]").forEach(button=>{
@@ -8806,7 +8807,7 @@ function openTrainingPackageModal(){
     const item={
       label:"SPECIAL PROGRAM",
       title:"Intermediate Class 03",
-      summary:"Special learning experience · intensive focus · maximum 6 participants · once a week · 3 hours per session."
+      summary:"Special learning experience · intensive focus · maximum 6 participants · once a week · 2 hours per session."
     };
     setProgress(2);
     stage.innerHTML=`
@@ -8815,7 +8816,7 @@ function openTrainingPackageModal(){
         <div class="training-join-card">
           <div class="training-eyebrow" style="text-align:left">STEP 2 · PARTICIPANT INFORMATION</div>
           <h3>Special 3 Months Class Program</h3>
-          <p><strong>Intermediate Class 03</strong><br>Special learning experience · Maximum 6 participants · Once a week · 3 hours per session.</p>
+          <p><strong>Intermediate Class 03</strong><br>Special learning experience · Maximum 6 participants · Once a week · 2 hours per session.</p>
           <p>Choose your donation separately for each month. Minimum donation is Rp 300.000 per month. Each month will receive its own invoice; no accumulated invoice or carry-forward credit.</p>
           <form class="training-form" id="trainingSpecialJoinForm">
             ${[1,2,3].map(month=>`
@@ -8909,7 +8910,7 @@ function openTrainingPackageModal(){
             <div class="training-invoice-value"><strong>${trainingEscape(details.fullName)}</strong><br>${trainingEscape(details.address)}<br>${trainingEscape(details.email)}<br>${trainingEscape(details.phone)}</div>
             <table class="training-invoice-table">
               <thead><tr><th>Description</th><th>Qty</th><th style="text-align:right">Amount</th></tr></thead>
-              <tbody><tr><td><strong>Special 3 Months Class Program</strong><br>Intermediate Class 03<br><span style="font-size:10px;color:#6b776d">${["1st","2nd","3rd"][invoice.month-1]} Month Donation · 3 hours per session</span></td><td>1 month</td><td style="text-align:right">${money(invoice.amount)}</td></tr></tbody>
+              <tbody><tr><td><strong>Special 3 Months Class Program</strong><br>Intermediate Class 03<br><span style="font-size:10px;color:#6b776d">${["1st","2nd","3rd"][invoice.month-1]} Month Donation · 2 hours per session</span></td><td>1 month</td><td style="text-align:right">${money(invoice.amount)}</td></tr></tbody>
             </table>
             <div class="training-invoice-total"><strong>MONTH ${invoice.month} PAYMENT</strong><strong>${money(invoice.amount)}</strong></div>
             <div class="training-invoice-foot">This invoice covers Month ${invoice.month} only. Each month's donation is independent and must be at least Rp 300.000. This is a registration invoice / payment request, not a tax invoice.</div>
@@ -8967,7 +8968,7 @@ function openTrainingPackageModal(){
             "INVOICE: "+invoice.number,"Invoice Month: "+invoice.month,"Tanggal invoice: "+invoice.date,
             "Nama: "+details.fullName,"Alamat: "+details.address,"Email: "+details.email,"Nomor HP: "+details.phone,
             "Program: Intermediate Class 03","Donation: "+money(invoice.amount),
-            "Duration: 3 months · 3 hours per session","Tanggal rencana pembayaran: "+trainingDateLabel(due),
+            "Duration: 3 months · 2 hours per session","Tanggal rencana pembayaran: "+trainingDateLabel(due),
             "Status: BELUM BAYAR — PAY LATER","",
             "Mohon konfirmasi pendaftaran saya. Terima kasih."
           ].join("\\n");
@@ -9078,7 +9079,7 @@ function openTrainingPackageModal(){
         ${pkg.billingType==="monthly" ? `
         <div class="training-jersey-box">
           <div class="training-jersey-title">SPECIAL 3 MONTHS CLASS PROGRAM</div>
-          <div style="font-size:11px;color:#59685c">${pkg.monthNumber ? ["1st","2nd","3rd"][pkg.monthNumber-1]+" Month Donation" : "Monthly Donation"}: Rp ${pkg.monthlyRate.toLocaleString("id-ID")} · 3 hours per session</div>
+          <div style="font-size:11px;color:#59685c">${pkg.monthNumber ? ["1st","2nd","3rd"][pkg.monthNumber-1]+" Month Donation" : "Monthly Donation"}: Rp ${pkg.monthlyRate.toLocaleString("id-ID")} · 2 hours per session</div>
         </div>` : `
         <div class="training-jersey-box">
           <div class="training-jersey-title">FREE GMTC CLUB JERSEY</div>
@@ -9138,7 +9139,7 @@ function openTrainingPackageModal(){
         "INVOICE: "+invoice.number,"Nama: "+details.fullName,"Alamat: "+details.address,"Email: "+details.email,
         "Nomor HP: "+details.phone,
         ...(pkg.billingType==="monthly"
-          ? ["Program: Special 3 Months Class Program","Class: Intermediate Class 03",...(pkg.monthNumber ? ["Invoice month: "+pkg.monthNumber] : []),"Monthly donation: Rp "+pkg.monthlyRate.toLocaleString("id-ID"),"Duration: 3 months · 3 hours per session","Amount paid: Rp "+pkg.amount.toLocaleString("id-ID")]
+          ? ["Program: Special 3 Months Class Program","Class: Intermediate Class 03",...(pkg.monthNumber ? ["Invoice month: "+pkg.monthNumber] : []),"Monthly donation: Rp "+pkg.monthlyRate.toLocaleString("id-ID"),"Duration: 3 months · 2 hours per session","Amount paid: Rp "+pkg.amount.toLocaleString("id-ID")]
           : ["Kelas: "+item.label+" — "+item.title,"Paket: "+pkg.label,"Venue: "+pkg.venueLabel,"Jumlah meet: "+pkg.meets,"Total dibayar: Rp "+pkg.amount.toLocaleString("id-ID"),"Bonus jersey: "+jersey.type,"Ukuran jersey: "+jersey.size]),
         "",
         "Mohon konfirmasi pembayaran dan pendaftaran saya. Terima kasih."
