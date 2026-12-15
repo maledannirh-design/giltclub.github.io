@@ -8823,12 +8823,13 @@ function openTrainingPackageModal(){
               <div class="training-donation-month">
                 <label for="trainingDonationChoice${month}">${["1ST","2ND","3RD"][month-1]} MONTH DONATION</label>
                 <select id="trainingDonationChoice${month}" name="donationChoice${month}" required>
+                  <option value="" selected disabled>Masukkan donasi jumlah lain</option>
                   <option value="300000">Rp 300.000</option>
                   <option value="500000">Rp 500.000</option>
                   <option value="650000">Rp 650.000</option>
                   <option value="1000000">Rp 1.000.000</option>
                   <option value="1700000">Rp 1.700.000</option>
-                  <option value="custom">Input your donation</option>
+                  <option value="custom">Isi nominal sendiri</option>
                 </select>
                 <input name="donationCustom${month}" type="number" inputmode="numeric" min="300000" step="1000" placeholder="Enter amount (minimum Rp 300.000)" hidden>
               </div>`).join("")}
