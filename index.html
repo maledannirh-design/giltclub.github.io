@@ -4222,7 +4222,9 @@ display:block;
 .training-special-paylater-panel h3{margin:8px 0;font-size:20px}
 .training-special-paylater-panel p{font-size:12px;line-height:1.6;color:#c7d2c8}
 .training-special-due-field{display:grid;gap:7px;margin-top:12px;font-size:12px;font-weight:800;color:#d9e6d9}
-.training-special-due-field input{width:100%;padding:12px;border:1px solid #596c5d;border-radius:9px;background:#151d18;color:#fff;font:inherit}
+.training-special-due-field input{width:100%;padding:12px;border:1px solid #596c5d;border-radius:9px;background:#151d18;color:#fff;font:inherit;cursor:pointer;min-height:46px}
+.training-special-due-field input.is-invalid{border-color:#e56b6b;box-shadow:0 0 0 2px rgba(229,107,107,.18)}
+.training-special-date-hint{font-size:10px;color:#9eaea0;font-weight:500}
 .training-special-note{margin-top:12px!important;font-size:10px!important}
 .training-special-month-actions button{flex:1;min-width:145px}
 .training-special-month-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
@@ -8948,7 +8950,8 @@ function openTrainingPackageModal(){
           <p>Choose a planned payment date for each monthly invoice, then send one confirmation message to GMTC Concierge.</p>
           ${invoices.map(invoice=>`
             <label class="training-special-due-field">${["1st","2nd","3rd"][invoice.month-1]} Month · ${money(invoice.amount)}
-              <input type="date" data-special-due="${invoice.month}" min="${trainingDateLocal(new Date())}" required>
+              <input type="date" data-special-due="${invoice.month}" min="${trainingDateLocal(new Date())}" max="2027-03-06" required>
+              <small class="training-special-date-hint">Pilih tanggal hari ini sampai 6 Maret 2027.</small>
             </label>`).join("")}
           <button type="button" class="training-submit" id="trainingSpecialPayLaterAll" style="width:100%;margin-top:14px">PAY LATER — ALL 3 MONTHS</button>
           <div class="training-status" id="trainingSpecialPayLaterStatus" aria-live="polite"></div>
@@ -8956,47 +8959,105 @@ function openTrainingPackageModal(){
         </section>
         <div class="training-special-invoice-footer">Three separate invoices are created together. One WhatsApp confirmation covers all three monthly invoices.</div>
       </div>`;
-    const printSingleInvoice=target=>{
-      stage.querySelectorAll(".training-special-month-invoice").forEach(invoice=>invoice.classList.toggle("is-printing",invoice===target));
-      document.body.classList.add("training-print-single-invoice");
-      const cleanup=()=>{
-        document.body.classList.remove("training-print-single-invoice");
-        stage.querySelectorAll(".training-special-month-invoice").forEach(invoice=>invoice.classList.remove("is-printing"));
-        window.removeEventListener("afterprint",cleanup);
+    const printSpecialDocuments=targets=>{
+      const printWindow=window.open("","_blank","width=900,height=700");
+      if(!printWindow){
+        const status=stage.querySelector("#trainingSpecialPayLaterStatus");
+        if(status)status.textContent="Browser blocked the print window. Allow pop-ups for giltclub.my.id, then try printing again.";
+        return;
+      }
+      const linkedStyles=[...document.querySelectorAll('link[rel="stylesheet"]')].map(node=>node.outerHTML).join("\\n");
+      const inlineStyles=[...document.querySelectorAll("style")].map(node=>node.outerHTML).join("\\n");
+      const invoiceMarkup=targets.map(node=>node.outerHTML).join("");
+      printWindow.document.open();
+      printWindow.document.write(`<!doctype html>
+        <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>GMTC Class 03 Invoice</title>${linkedStyles}${inlineStyles}
+        <style>
+          html,body{margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
+          body{display:block!important}
+          .training-invoice{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;display:block!important;visibility:visible!important;width:100%!important;max-width:none!important;margin:0 auto!important;padding:12px!important;box-sizing:border-box!important;background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important}
+          .training-invoice *{visibility:visible!important}
+          .training-special-month-actions{display:none!important}
+          @media print{
+            @page{size:A4;margin:12mm}
+            html,body{width:auto!important;height:auto!important;overflow:visible!important}
+            .training-invoice{position:relative!important;page-break-inside:avoid;break-inside:avoid}
+            .training-special-month-invoice{page-break-after:always;break-after:page}
+            .training-special-month-invoice:last-child{page-break-after:auto;break-after:auto}
+          }
+        </style></head><body><main>${invoiceMarkup}</main></body></html>`);
+      printWindow.document.close();
+      const startPrint=()=>{
+        printWindow.focus();
+        setTimeout(()=>{
+          try{
+            printWindow.print();
+            printWindow.addEventListener("afterprint",()=>printWindow.close(),{once:true});
+          }catch(error){
+            printWindow.document.body.insertAdjacentHTML("afterbegin",'<p style="padding:12px;font:14px Arial;color:#900">Unable to open print dialog. Please use Ctrl+P.</p>');
+          }
+        },700);
       };
-      window.addEventListener("afterprint",cleanup);
-      window.print();
-      setTimeout(cleanup,1500);
+      printWindow.addEventListener("load",startPrint,{once:true});
+      setTimeout(()=>{if(!printWindow.closed&&!printWindow.__gmcPrintStarted){printWindow.__gmcPrintStarted=true;startPrint();}},1200);
     };
     stage.querySelectorAll("[data-print-special]").forEach(button=>{
-      button.addEventListener("click",()=>printSingleInvoice(stage.querySelector('[data-special-invoice="'+button.dataset.printSpecial+'"]')));
+      button.addEventListener("click",()=>{
+        const target=stage.querySelector('[data-special-invoice="'+button.dataset.printSpecial+'"]');
+        if(target)printSpecialDocuments([target]);
+      });
     });
     stage.querySelector("#trainingSpecialPrintAll").addEventListener("click",()=>{
-      document.body.classList.add("training-print-all-invoices");
-      const cleanup=()=>{
-        document.body.classList.remove("training-print-all-invoices");
-        window.removeEventListener("afterprint",cleanup);
+      printSpecialDocuments([...stage.querySelectorAll(".training-special-month-invoice")]);
+    });
+    stage.querySelectorAll("[data-special-due]").forEach(input=>{
+      const openCalendar=()=>{
+        if(typeof input.showPicker==="function"){
+          try{input.showPicker();}catch(error){}
+        }
       };
-      window.addEventListener("afterprint",cleanup);
-      window.print();
-      setTimeout(cleanup,1800);
+      input.addEventListener("click",openCalendar);
+      input.addEventListener("focus",openCalendar);
+      input.addEventListener("change",()=>{
+        input.setCustomValidity("");
+        input.classList.remove("is-invalid");
+      });
     });
     stage.querySelector("#trainingSpecialPayLaterAll").addEventListener("click",()=>{
       const status=stage.querySelector("#trainingSpecialPayLaterStatus");
-      const dueDates=invoices.map(invoice=>stage.querySelector('[data-special-due="'+invoice.month+'"]').value);
-      if(dueDates.some(value=>!value)){
-        status.textContent="Please choose a planned payment date for all three months.";
-        return;
-      }
-      const today=new Date();today.setHours(0,0,0,0);
-      const invalidDate=dueDates.find(value=>{
-        const parsed=new Date(value+"T00:00:00");
-        return Number.isNaN(parsed.getTime())||parsed<today;
+      const dueInputs=invoices.map(invoice=>stage.querySelector('[data-special-due="'+invoice.month+'"]'));
+      const todayValue=trainingDateLocal(new Date());
+      const maxDate="2027-03-06";
+      let invalidInput=null;
+      dueInputs.forEach(input=>{
+        input.min=todayValue;
+        input.max=maxDate;
+        input.setCustomValidity("");
+        input.classList.remove("is-invalid");
+        const value=input.value;
+        if(!value||value<todayValue||value>maxDate){
+          invalidInput=invalidInput||input;
+          input.classList.add("is-invalid");
+          input.setCustomValidity(!value
+            ?"Silakan pilih tanggal pembayaran."
+            :value<todayValue
+              ?"Tanggal tidak boleh sebelum hari ini."
+              :"Tanggal maksimal adalah 6 Maret 2027.");
+        }
       });
-      if(invalidDate){
-        status.textContent="Each payment date must be today or a future date.";
+      if(invalidInput){
+        const message=!invalidInput.value
+          ?"Lengkapi tanggal pembayaran untuk ketiga bulan."
+          :invalidInput.value<todayValue
+            ?"Tanggal pembayaran tidak boleh sebelum hari ini."
+            :"Tanggal pembayaran paling lambat 6 Maret 2027.";
+        status.textContent=message;
+        invalidInput.reportValidity();
+        invalidInput.focus();
         return;
       }
+      const dueDates=dueInputs.map(input=>input.value);
       const message=[
         "Halo GMTC Concierge,","",
         "Saya ingin mengonfirmasi pendaftaran Special 3 Months Class Program dengan skema PAY LATER untuk ketiga bulan.","",
@@ -9033,7 +9094,7 @@ function openTrainingPackageModal(){
       status.textContent="WhatsApp is opening with one message for all three invoices. Press Send to submit your request. Registration is pending GMTC admin confirmation.";
       const whatsappWindow=window.open(url,"_blank");
       if(!whatsappWindow){
-        status.textContent="WhatsApp could not be opened. Please allow pop-ups and try again. Your request has not been submitted.";
+        status.innerHTML='WhatsApp did not open automatically. <a href="'+url+'" target="_blank" rel="noopener" style="color:#9fe5b0;text-decoration:underline;font-weight:800">Click here to open your registration message</a>.';
         setProgress(3);
       }
     });
