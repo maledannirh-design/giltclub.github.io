@@ -8966,8 +8966,8 @@ function openTrainingPackageModal(){
         if(status)status.textContent="Browser blocked the print window. Allow pop-ups for giltclub.my.id, then try printing again.";
         return;
       }
-      const linkedStyles=[...document.querySelectorAll('link[rel="stylesheet"]')].map(node=>node.outerHTML).join("\\n");
-      const inlineStyles=[...document.querySelectorAll("style")].map(node=>node.outerHTML).join("\\n");
+      const linkedStyles=[...document.querySelectorAll('link[rel="stylesheet"]')].map(node=>node.outerHTML).join("\n");
+      const inlineStyles=[...document.querySelectorAll("style")].map(node=>node.outerHTML).join("\n");
       const invoiceMarkup=targets.map(node=>node.outerHTML).join("");
       printWindow.document.open();
       printWindow.document.write(`<!doctype html>
@@ -8989,6 +8989,8 @@ function openTrainingPackageModal(){
         </style></head><body><main>${invoiceMarkup}</main></body></html>`);
       printWindow.document.close();
       const startPrint=()=>{
+        if(printWindow.__gmcPrintStarted||printWindow.closed)return;
+        printWindow.__gmcPrintStarted=true;
         printWindow.focus();
         setTimeout(()=>{
           try{
@@ -9000,7 +9002,7 @@ function openTrainingPackageModal(){
         },700);
       };
       printWindow.addEventListener("load",startPrint,{once:true});
-      setTimeout(()=>{if(!printWindow.closed&&!printWindow.__gmcPrintStarted){printWindow.__gmcPrintStarted=true;startPrint();}},1200);
+      setTimeout(()=>{if(!printWindow.closed)startPrint();},1200);
     };
     stage.querySelectorAll("[data-print-special]").forEach(button=>{
       button.addEventListener("click",()=>{
