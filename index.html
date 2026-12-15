@@ -4200,6 +4200,9 @@ display:block;
   .training-invoice{position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:18px!important;box-shadow:none!important;border:0!important}
   body.training-print-single-invoice .training-special-month-invoice:not(.is-printing){display:none!important}
   body.training-print-single-invoice .training-special-month-invoice.is-printing{display:block!important}
+  body.training-print-all-invoices .training-special-month-invoice{position:relative!important;left:auto!important;top:auto!important;width:100%!important;max-width:none!important;margin:0!important;padding:18px!important;display:block!important;page-break-after:always;break-after:page}
+  body.training-print-all-invoices .training-special-month-invoice:last-of-type{page-break-after:auto;break-after:auto}
+  body.training-print-all-invoices .training-special-invoice-intro,body.training-print-all-invoices .training-special-paylater-panel,body.training-print-all-invoices .training-special-invoice-footer{display:none!important}
   .training-invoice-actions,.training-due-panel,.training-progress,.training-close,.training-qr-overlay{display:none!important}
   .training-sheet{position:static!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important}
   .training-modal,.training-modal.active{position:static!important;display:block!important;padding:0!important;background:#fff!important}
@@ -4214,6 +4217,14 @@ display:block;
 .training-special-invoice-intro p{font-size:12px;line-height:1.6;color:#c7d2c8}
 .training-special-program-meta{font-size:10px;font-weight:900;letter-spacing:.5px;color:#9ed2aa}
 .training-special-month-invoice{margin:18px auto}
+.training-special-print-all{display:block;width:100%;margin-top:14px}
+.training-special-paylater-panel{max-width:760px;margin:22px auto;padding:18px;border:1px solid rgba(150,195,160,.35);border-radius:16px;background:rgba(255,255,255,.045);color:#fff}
+.training-special-paylater-panel h3{margin:8px 0;font-size:20px}
+.training-special-paylater-panel p{font-size:12px;line-height:1.6;color:#c7d2c8}
+.training-special-due-field{display:grid;gap:7px;margin-top:12px;font-size:12px;font-weight:800;color:#d9e6d9}
+.training-special-due-field input{width:100%;padding:12px;border:1px solid #596c5d;border-radius:9px;background:#151d18;color:#fff;font:inherit}
+.training-special-note{margin-top:12px!important;font-size:10px!important}
+.training-special-month-actions button{flex:1;min-width:145px}
 .training-special-month-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
 .training-special-month-actions button{flex:1;min-width:145px}
 .training-special-invoice-footer{max-width:760px;margin:18px auto;color:#c7d2c8;font-size:11px}
@@ -8892,13 +8903,16 @@ function openTrainingPackageModal(){
     });
     const money=amount=>"Rp "+amount.toLocaleString("id-ID");
     setProgress(3);
+    const finalStepLabel=modal.querySelector('.training-progress-step[data-number="4"]');
+    if(finalStepLabel)finalStepLabel.textContent="Kirim WA";
     stage.innerHTML=`
       <div class="training-step-panel training-special-invoices">
         <div class="training-special-invoice-intro">
           <div class="training-eyebrow">SPECIAL 3 MONTHS CLASS PROGRAM</div>
           <h3>Three Separate Monthly Invoices</h3>
-          <p>Each month is billed independently. Minimum donation: Rp 300.000 per month. No accumulated invoice and no credit carried forward.</p>
+          <p>All three monthly invoices are issued together. Each month is billed independently, with a minimum donation of Rp 300.000. No accumulated invoice and no credit carried forward.</p>
           <div class="training-special-program-meta">INTERMEDIATE CLASS 03 · MAXIMUM 6 PARTICIPANTS · ONCE A WEEK · 4 SESSIONS PER MONTH · 3 HOURS PER SESSION</div>
+          <button type="button" class="training-invoice-print training-special-print-all" id="trainingSpecialPrintAll">PRINT ALL 3 INVOICES</button>
         </div>
         ${invoices.map(invoice=>`
           <section class="training-invoice training-special-month-invoice" data-special-invoice="${invoice.month}">
@@ -8926,65 +8940,102 @@ function openTrainingPackageModal(){
             </div>
             <div class="training-special-month-actions">
               <button type="button" class="training-invoice-print" data-print-special="${invoice.month}">PRINT MONTH ${invoice.month} INVOICE</button>
-              <button type="button" class="training-invoice-paynow" data-pay-special="${invoice.month}">PAY MONTH ${invoice.month}</button>
-              <button type="button" class="training-invoice-paylater" data-later-special="${invoice.month}">PAY LATER</button>
             </div>
           </section>`).join("")}
-        <div class="training-special-invoice-footer">Three invoices are issued separately at registration. No combined or accumulated invoice is generated.</div>
+        <section class="training-special-paylater-panel" id="trainingSpecialPayLaterPanel">
+          <div class="training-eyebrow">ONE-TIME REGISTRATION CONFIRMATION</div>
+          <h3>Pay Later — All 3 Months</h3>
+          <p>Choose a planned payment date for each monthly invoice, then send one confirmation message to GMTC Concierge.</p>
+          ${invoices.map(invoice=>`
+            <label class="training-special-due-field">${["1st","2nd","3rd"][invoice.month-1]} Month · ${money(invoice.amount)}
+              <input type="date" data-special-due="${invoice.month}" min="${trainingDateLocal(new Date())}" required>
+            </label>`).join("")}
+          <button type="button" class="training-submit" id="trainingSpecialPayLaterAll" style="width:100%;margin-top:14px">PAY LATER — ALL 3 MONTHS</button>
+          <div class="training-status" id="trainingSpecialPayLaterStatus" aria-live="polite"></div>
+          <p class="training-special-note">WhatsApp will open once with all three invoice details. Your request is submitted only after you press Send in WhatsApp. Registration remains subject to GMTC admin confirmation. All invoices remain UNPAID until payment is verified.</p>
+        </section>
+        <div class="training-special-invoice-footer">Three separate invoices are created together. One WhatsApp confirmation covers all three monthly invoices.</div>
       </div>`;
+    const printSingleInvoice=target=>{
+      stage.querySelectorAll(".training-special-month-invoice").forEach(invoice=>invoice.classList.toggle("is-printing",invoice===target));
+      document.body.classList.add("training-print-single-invoice");
+      const cleanup=()=>{
+        document.body.classList.remove("training-print-single-invoice");
+        stage.querySelectorAll(".training-special-month-invoice").forEach(invoice=>invoice.classList.remove("is-printing"));
+        window.removeEventListener("afterprint",cleanup);
+      };
+      window.addEventListener("afterprint",cleanup);
+      window.print();
+      setTimeout(cleanup,1500);
+    };
     stage.querySelectorAll("[data-print-special]").forEach(button=>{
-      button.addEventListener("click",()=>{
-        const target=stage.querySelector('[data-special-invoice="'+button.dataset.printSpecial+'"]');
-        stage.querySelectorAll(".training-special-month-invoice").forEach(invoice=>invoice.classList.toggle("is-printing",invoice===target));
-        document.body.classList.add("training-print-single-invoice");
-        const cleanup=()=>{
-          document.body.classList.remove("training-print-single-invoice");
-          stage.querySelectorAll(".training-special-month-invoice").forEach(invoice=>invoice.classList.remove("is-printing"));
-          window.removeEventListener("afterprint",cleanup);
-        };
-        window.addEventListener("afterprint",cleanup);
-        window.print();
-        setTimeout(cleanup,1200);
-      });
+      button.addEventListener("click",()=>printSingleInvoice(stage.querySelector('[data-special-invoice="'+button.dataset.printSpecial+'"]')));
     });
-    stage.querySelectorAll("[data-pay-special]").forEach(button=>{
-      button.addEventListener("click",()=>{
-        const invoice=invoices.find(x=>x.month===Number(button.dataset.paySpecial));
-        const pkg={billingType:"monthly",monthlyRate:invoice.amount,amount:invoice.amount,months:1,monthNumber:invoice.month};
-        openTrainingQr(details,invoice,item,pkg);
-      });
+    stage.querySelector("#trainingSpecialPrintAll").addEventListener("click",()=>{
+      document.body.classList.add("training-print-all-invoices");
+      const cleanup=()=>{
+        document.body.classList.remove("training-print-all-invoices");
+        window.removeEventListener("afterprint",cleanup);
+      };
+      window.addEventListener("afterprint",cleanup);
+      window.print();
+      setTimeout(cleanup,1800);
     });
-    stage.querySelectorAll("[data-later-special]").forEach(button=>{
-      button.addEventListener("click",()=>{
-        const invoice=invoices.find(x=>x.month===Number(button.dataset.laterSpecial));
-        const duePanel=stage.querySelector("#trainingSpecialDuePanel");
-        if(duePanel)duePanel.remove();
-        const panel=document.createElement("div");
-        panel.className="training-due-panel";
-        panel.id="trainingSpecialDuePanel";
-        panel.innerHTML=`<label>Choose payment date for Month ${invoice.month}<input type="date" id="trainingSpecialDueDate" min="${trainingDateLocal(new Date())}"></label><button type="button" class="training-submit" id="trainingSpecialDueSubmit" style="width:100%;margin-top:12px">SUBMIT TO WHATSAPP</button><div class="training-status" id="trainingSpecialDueStatus"></div>`;
-        button.closest(".training-special-month-invoice").after(panel);
-        panel.querySelector("#trainingSpecialDueSubmit").addEventListener("click",()=>{
-          const due=panel.querySelector("#trainingSpecialDueDate").value;
-          const status=panel.querySelector("#trainingSpecialDueStatus");
-          if(!due){status.textContent="Please choose your planned payment date.";return;}
-          const chosen=new Date(due+"T00:00:00");
-          const today=new Date();today.setHours(0,0,0,0);
-          if(Number.isNaN(chosen.getTime())||chosen<today){status.textContent="Tanggal pembayaran harus hari ini atau setelah hari ini.";return;}
-          const message=[
-            "Halo GMTC Concierge,","",
-            "Saya ingin mengonfirmasi pendaftaran Special 3 Months Class Program dengan pembayaran terjadwal.","",
-            "INVOICE: "+invoice.number,"Invoice Month: "+invoice.month,"Tanggal invoice: "+invoice.date,
-            "Nama: "+details.fullName,"Alamat: "+details.address,"Email: "+details.email,"Nomor HP: "+details.phone,
-            "Program: Intermediate Class 03","Donation: "+money(invoice.amount),
-            "Duration: 3 months · 3 hours per session","Tanggal rencana pembayaran: "+trainingDateLabel(due),
-            "Status: BELUM BAYAR — PAY LATER","",
-            "Mohon konfirmasi pendaftaran saya. Terima kasih."
-          ].join("\n");
-          window.open("https://wa.me/"+GMTC_ADMIN_WA+"?text="+encodeURIComponent(message),"_blank");
-          status.textContent="WhatsApp opened. Please press Send to submit your registration.";
-        });
+    stage.querySelector("#trainingSpecialPayLaterAll").addEventListener("click",()=>{
+      const status=stage.querySelector("#trainingSpecialPayLaterStatus");
+      const dueDates=invoices.map(invoice=>stage.querySelector('[data-special-due="'+invoice.month+'"]').value);
+      if(dueDates.some(value=>!value)){
+        status.textContent="Please choose a planned payment date for all three months.";
+        return;
+      }
+      const today=new Date();today.setHours(0,0,0,0);
+      const invalidDate=dueDates.find(value=>{
+        const parsed=new Date(value+"T00:00:00");
+        return Number.isNaN(parsed.getTime())||parsed<today;
       });
+      if(invalidDate){
+        status.textContent="Each payment date must be today or a future date.";
+        return;
+      }
+      const message=[
+        "Halo GMTC Concierge,","",
+        "Saya ingin mengonfirmasi pendaftaran Special 3 Months Class Program dengan skema PAY LATER untuk ketiga bulan.","",
+        "PROGRAM: Intermediate Class 03",
+        "Durasi program: 3 bulan",
+        "Jadwal: 1 kali seminggu · 4 sesi per bulan",
+        "Durasi setiap sesi: 3 jam",
+        "Maksimal peserta: 6 orang","",
+        "DATA PESERTA",
+        "Nama: "+details.fullName,
+        "Alamat: "+details.address,
+        "Email: "+details.email,
+        "Nomor HP: "+details.phone,"",
+        "RINCIAN 3 INVOICE"
+      ];
+      invoices.forEach(invoice=>{
+        message.push(
+          "Bulan "+invoice.month+" ("+["1st","2nd","3rd"][invoice.month-1]+")",
+          "Invoice: "+invoice.number,
+          "Donasi: "+money(invoice.amount),
+          "Rencana pembayaran: "+trainingDateLabel(dueDates[invoice.month-1]),
+          "Status: BELUM BAYAR"
+        );
+      });
+      message.push(
+        "",
+        "Total ketiga invoice: "+money(invoices.reduce((sum,invoice)=>sum+invoice.amount,0)),
+        "Status pendaftaran: MENUNGGU KONFIRMASI ADMIN",
+        "",
+        "Mohon konfirmasi penerimaan pendaftaran dan informasi selanjutnya. Terima kasih."
+      );
+      const url="https://wa.me/"+GMTC_ADMIN_WA+"?text="+encodeURIComponent(message.join("\n"));
+      setProgress(4);
+      status.textContent="WhatsApp is opening with one message for all three invoices. Press Send to submit your request. Registration is pending GMTC admin confirmation.";
+      const whatsappWindow=window.open(url,"_blank");
+      if(!whatsappWindow){
+        status.textContent="WhatsApp could not be opened. Please allow pop-ups and try again. Your request has not been submitted.";
+        setProgress(3);
+      }
     });
   };
 
