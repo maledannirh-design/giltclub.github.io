@@ -8953,7 +8953,7 @@ function openTrainingPackageModal(){
         const panel=document.createElement("div");
         panel.className="training-due-panel";
         panel.id="trainingSpecialDuePanel";
-        panel.innerHTML=`<label>Choose payment date for Month ${invoice.month}<input type="date" id="trainingSpecialDueDate" min="${trainingDateLocal(new Date())}" max="${trainingDateLocal(new Date(Date.now()+10*86400000))}"></label><button type="button" class="training-submit" id="trainingSpecialDueSubmit" style="width:100%;margin-top:12px">SUBMIT TO WHATSAPP</button><div class="training-status" id="trainingSpecialDueStatus"></div>`;
+        panel.innerHTML=`<label>Choose payment date for Month ${invoice.month}<input type="date" id="trainingSpecialDueDate" min="${trainingDateLocal(new Date())}"></label><button type="button" class="training-submit" id="trainingSpecialDueSubmit" style="width:100%;margin-top:12px">SUBMIT TO WHATSAPP</button><div class="training-status" id="trainingSpecialDueStatus"></div>`;
         button.closest(".training-special-month-invoice").after(panel);
         panel.querySelector("#trainingSpecialDueSubmit").addEventListener("click",()=>{
           const due=panel.querySelector("#trainingSpecialDueDate").value;
@@ -8961,8 +8961,7 @@ function openTrainingPackageModal(){
           if(!due){status.textContent="Please choose your planned payment date.";return;}
           const chosen=new Date(due+"T00:00:00");
           const today=new Date();today.setHours(0,0,0,0);
-          const max=new Date(today);max.setDate(max.getDate()+10);
-          if(Number.isNaN(chosen.getTime())||chosen<today||chosen>max){status.textContent="Please choose a date from today through the next 10 days.";return;}
+          if(Number.isNaN(chosen.getTime())||chosen<today){status.textContent="Tanggal pembayaran harus hari ini atau setelah hari ini.";return;}
           const message=[
             "Halo GMTC Concierge,","",
             "Saya ingin mengonfirmasi pendaftaran Special 3 Months Class Program dengan pembayaran terjadwal.","",
