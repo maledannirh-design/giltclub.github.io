@@ -8898,7 +8898,7 @@ function openTrainingPackageModal(){
           <div class="training-eyebrow">SPECIAL 3 MONTHS CLASS PROGRAM</div>
           <h3>Three Separate Monthly Invoices</h3>
           <p>Each month is billed independently. Minimum donation: Rp 300.000 per month. No accumulated invoice and no credit carried forward.</p>
-          <div class="training-special-program-meta">INTERMEDIATE CLASS 03 · MAXIMUM 6 PARTICIPANTS · ONCE A WEEK · 3 HOURS PER SESSION</div>
+          <div class="training-special-program-meta">INTERMEDIATE CLASS 03 · MAXIMUM 6 PARTICIPANTS · ONCE A WEEK · 4 SESSIONS PER MONTH · 3 HOURS PER SESSION</div>
         </div>
         ${invoices.map(invoice=>`
           <section class="training-invoice training-special-month-invoice" data-special-invoice="${invoice.month}">
@@ -8911,10 +8911,19 @@ function openTrainingPackageModal(){
             <div class="training-invoice-value"><strong>${trainingEscape(details.fullName)}</strong><br>${trainingEscape(details.address)}<br>${trainingEscape(details.email)}<br>${trainingEscape(details.phone)}</div>
             <table class="training-invoice-table">
               <thead><tr><th>Description</th><th>Qty</th><th style="text-align:right">Amount</th></tr></thead>
-              <tbody><tr><td><strong>Special 3 Months Class Program</strong><br>Intermediate Class 03<br><span style="font-size:10px;color:#6b776d">${["1st","2nd","3rd"][invoice.month-1]} Month Donation · 3 hours per session</span></td><td>1 month</td><td style="text-align:right">${money(invoice.amount)}</td></tr></tbody>
+              <tbody><tr><td><strong>Special 3 Months Class Program</strong><br>Intermediate Class 03<br><span style="font-size:10px;color:#6b776d">${["1st","2nd","3rd"][invoice.month-1]} Month Donation · 4 sessions per month · 3 hours per session</span></td><td>1 month</td><td style="text-align:right">${money(invoice.amount)}</td></tr></tbody>
             </table>
             <div class="training-invoice-total"><strong>MONTH ${invoice.month} PAYMENT</strong><strong>${money(invoice.amount)}</strong></div>
-            <div class="training-invoice-foot">This invoice covers Month ${invoice.month} only. Each month's donation is independent and must be at least Rp 300.000. This is a registration invoice / payment request, not a tax invoice.</div>
+            <div class="training-invoice-foot">
+              <strong>PROGRAM SCHEDULE &amp; ATTENDANCE TERMS</strong><br>
+              • Program duration: 3 months.<br>
+              • Each month consists of 4 sessions (once a week). Each session is 3 hours.<br>
+              • Maximum 6 participants in this special class.<br>
+              • All bookings are final. Paid donations are non-refundable.<br>
+              • Rescheduling is not permitted. If a participant does not attend a scheduled session, that session is forfeited and cannot be replaced, carried forward, or refunded.<br>
+              • This invoice covers Month ${invoice.month} only. Each month's donation is independent and must be at least Rp 300.000.<br><br>
+              This is a registration invoice / payment request, not a tax invoice.
+            </div>
             <div class="training-special-month-actions">
               <button type="button" class="training-invoice-print" data-print-special="${invoice.month}">PRINT MONTH ${invoice.month} INVOICE</button>
               <button type="button" class="training-invoice-paynow" data-pay-special="${invoice.month}">PAY MONTH ${invoice.month}</button>
