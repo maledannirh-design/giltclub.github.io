@@ -17,9 +17,9 @@
     {
       "country": "India",
       "countryCode": "IN",
-      "newUsers": 26,
+      "newUsers": 28,
       "engagementRate": 0,
-      "eventCount": 78
+      "eventCount": 84
     },
     {
       "country": "Sweden",
@@ -107,5 +107,5 @@
     }
   ],
   "realtime": [],
-  "generatedAt": "2026-12-17T19:48:10.142Z"
+  "generatedAt": "2026-12-17T23:07:41.202Z"
 }
