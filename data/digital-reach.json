@@ -10,16 +10,16 @@
     {
       "country": "United States",
       "countryCode": "US",
-      "newUsers": 49,
-      "engagementRate": 0.14285714285714285,
-      "eventCount": 157
+      "newUsers": 50,
+      "engagementRate": 0.14,
+      "eventCount": 160
     },
     {
       "country": "India",
       "countryCode": "IN",
-      "newUsers": 19,
+      "newUsers": 26,
       "engagementRate": 0,
-      "eventCount": 57
+      "eventCount": 78
     },
     {
       "country": "Sweden",
@@ -107,5 +107,5 @@
     }
   ],
   "realtime": [],
-  "generatedAt": "2026-12-17T15:20:56.669Z"
+  "generatedAt": "2026-12-17T19:48:10.142Z"
 }
