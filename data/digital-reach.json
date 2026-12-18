@@ -106,6 +106,12 @@
       "eventCount": 4
     }
   ],
-  "realtime": [],
-  "generatedAt": "2026-12-18T02:10:57.438Z"
+  "realtime": [
+    {
+      "country": "United States",
+      "countryCode": "US",
+      "activeUsers": 2
+    }
+  ],
+  "generatedAt": "2026-12-18T08:08:48.532Z"
 }
