@@ -64,6 +64,13 @@
       "eventCount": 4
     },
     {
+      "country": "Italy",
+      "countryCode": "IT",
+      "newUsers": 1,
+      "engagementRate": 1,
+      "eventCount": 4
+    },
+    {
       "country": "Japan",
       "countryCode": "JP",
       "newUsers": 1,
@@ -107,5 +114,5 @@
     }
   ],
   "realtime": [],
-  "generatedAt": "2026-12-20T17:57:13.761Z"
+  "generatedAt": "2026-12-20T21:02:36.537Z"
 }
