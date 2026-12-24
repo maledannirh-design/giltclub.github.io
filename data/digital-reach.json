@@ -3,9 +3,9 @@
     {
       "country": "Indonesia",
       "countryCode": "ID",
-      "newUsers": 194,
-      "engagementRate": 0.528830313014827,
-      "eventCount": 3216
+      "newUsers": 197,
+      "engagementRate": 0.5294117647058824,
+      "eventCount": 3250
     },
     {
       "country": "United States",
@@ -38,9 +38,9 @@
     {
       "country": "China",
       "countryCode": "CN",
-      "newUsers": 3,
+      "newUsers": 4,
       "engagementRate": 0,
-      "eventCount": 10
+      "eventCount": 13
     },
     {
       "country": "Canada",
@@ -113,12 +113,6 @@
       "eventCount": 4
     }
   ],
-  "realtime": [
-    {
-      "country": "Indonesia",
-      "countryCode": "ID",
-      "activeUsers": 1
-    }
-  ],
-  "generatedAt": "2026-12-24T07:18:53.827Z"
+  "realtime": [],
+  "generatedAt": "2026-12-24T14:55:19.023Z"
 }
