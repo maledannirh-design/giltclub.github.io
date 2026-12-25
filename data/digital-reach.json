@@ -3,9 +3,9 @@
     {
       "country": "Indonesia",
       "countryCode": "ID",
-      "newUsers": 202,
-      "engagementRate": 0.5283630470016207,
-      "eventCount": 3268
+      "newUsers": 203,
+      "engagementRate": 0.5274193548387097,
+      "eventCount": 3282
     },
     {
       "country": "United States",
@@ -41,6 +41,13 @@
       "newUsers": 4,
       "engagementRate": 0,
       "eventCount": 13
+    },
+    {
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "newUsers": 2,
+      "engagementRate": 0,
+      "eventCount": 7
     },
     {
       "country": "Canada",
@@ -99,26 +106,20 @@
       "eventCount": 11
     },
     {
+      "country": "Taiwan",
+      "countryCode": "TW",
+      "newUsers": 1,
+      "engagementRate": 0,
+      "eventCount": 3
+    },
+    {
       "country": "United Arab Emirates",
       "countryCode": "AE",
       "newUsers": 1,
       "engagementRate": 1,
       "eventCount": 6
-    },
-    {
-      "country": "United Kingdom",
-      "countryCode": "GB",
-      "newUsers": 1,
-      "engagementRate": 0,
-      "eventCount": 4
     }
   ],
-  "realtime": [
-    {
-      "country": "United Kingdom",
-      "countryCode": "GB",
-      "activeUsers": 1
-    }
-  ],
-  "generatedAt": "2026-12-25T14:15:32.795Z"
+  "realtime": [],
+  "generatedAt": "2026-12-25T19:52:18.678Z"
 }
