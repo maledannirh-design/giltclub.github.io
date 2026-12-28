@@ -120,6 +120,12 @@
       "eventCount": 6
     }
   ],
-  "realtime": [],
-  "generatedAt": "2026-12-27T20:54:19.884Z"
+  "realtime": [
+    {
+      "country": "Indonesia",
+      "countryCode": "ID",
+      "activeUsers": 1
+    }
+  ],
+  "generatedAt": "2026-12-28T00:22:40.055Z"
 }
