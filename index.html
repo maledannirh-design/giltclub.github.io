@@ -8906,16 +8906,16 @@ function openTrainingPackageModal(){
                     <label style="display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;color:#d8e2ef">
                       <span>ATUR JUMLAH ORANG</span>
                       <select class="training-participant-count" data-count-package="${pkg.id}" aria-label="Atur jumlah orang untuk ${pkg.label}" style="background:#111923;color:#fff;border:1px solid #607080;border-radius:7px;padding:7px 9px;font-weight:800">
-                        <option value="1" selected>1 ORANG</option><option value="2">2 ORANG</option><option value="3">3 ORANG</option><option value="4">4 ORANG</option>
+                        <option value="1">1 ORANG</option><option value="2">2 ORANG</option><option value="3">3 ORANG</option><option value="4" selected>4 ORANG</option>
                       </select>
                     </label>
                   </div>
                   <div class="training-package-venue-grid">
                     <button type="button" class="training-venue-choice" data-training-class="${classId}" data-training-package="${pkg.id}" data-training-venue="outdoor">
-                      <span>OUTDOOR</span><b data-price-base="${pkg.amount}">Rp ${pkg.amount.toLocaleString("id-ID")}</b><small>SELECT →</small>
+                      <span>OUTDOOR</span><b data-price-base="${pkg.amount}">Rp ${pkg.amount.toLocaleString("id-ID")} / ORG</b><small>SELECT →</small>
                     </button>
                     <button type="button" class="training-venue-choice" data-training-class="${classId}" data-training-package="${pkg.id}" data-training-venue="indoor">
-                      <span>INDOOR</span><b data-price-base="${pkg.indoorAmount}">Rp ${pkg.indoorAmount.toLocaleString("id-ID")}</b><small>SELECT →</small>
+                      <span>INDOOR</span><b data-price-base="${pkg.indoorAmount}">Rp ${pkg.indoorAmount.toLocaleString("id-ID")} / ORG</b><small>SELECT →</small>
                     </button>
                   </div>
                   <span class="training-package-meets">${pkg.meets} × MEET</span>
@@ -8945,8 +8945,8 @@ function openTrainingPackageModal(){
         const count=Number(select.value)||1;
         const option=select.closest(".training-package-option");
         option?.querySelectorAll("[data-price-base]").forEach(price=>{
-          const total=Number(price.dataset.priceBase)*count;
-          price.textContent="Rp "+total.toLocaleString("id-ID");
+          const perPerson=(Number(price.dataset.priceBase)*4)/count;
+          price.textContent="Rp "+perPerson.toLocaleString("id-ID")+" / ORG";
         });
       });
     });
@@ -8967,10 +8967,11 @@ function openTrainingPackageModal(){
     const item=GMTC_TRAINING_CLASSES[classId];
     const basePackage=item?.packages.find(x=>x.id===packageId);
     if(!basePackage||!["outdoor","indoor"].includes(venue))return;
-    const unitAmount=venue==="indoor"?basePackage.indoorAmount:basePackage.amount;
-    const count=Math.max(1,Math.min(4,Number(participantCount)||1));
+    const baseAmount=venue==="indoor"?basePackage.indoorAmount:basePackage.amount;
+    const count=Math.max(1,Math.min(4,Number(participantCount)||4));
+    const unitAmount=(baseAmount*4)/count;
     const pkg={...basePackage,venue,venueLabel:venue==="indoor"?"INDOOR":"OUTDOOR",
-      unitAmount,participantCount:count,amount:unitAmount*count};
+      baseAmount,unitAmount,participantCount:count,amount:unitAmount};
     setProgress(2);
     stage.innerHTML=`
       <div class="training-step-panel">
@@ -9300,7 +9301,7 @@ function openTrainingPackageModal(){
     const invoiceDescription=isSpecialMonthly
       ? `<strong>Special 3 Months Class Program</strong><br><strong>Monthly rate: Rp ${pkg.monthlyRate.toLocaleString("id-ID")}</strong><br><span style="font-size:10px;color:#6b776d">3-month program · participant-selected monthly rate</span>`
       : `<strong>${item.label}</strong><br>${item.title}<br>${pkg.label}<br><strong>Venue: ${pkg.venueLabel}</strong><br><strong>${pkg.participantCount} participant(s) · Rp ${pkg.unitAmount.toLocaleString("id-ID")} / person</strong><br><span style="font-size:10px;color:#6b776d">${pkg.meets} meets · 2 hours per meet · learning module each meet</span>`;
-    const invoiceQuantity=isSpecialMonthly?"3 months":pkg.meets+" meets · "+pkg.participantCount+" participant(s)";
+    const invoiceQuantity=isSpecialMonthly?"3 months":pkg.meets+" meets · 1 participant";
     const jerseyInvoiceRow=isSpecialMonthly?"":`<tr><td>GMTC Club Jersey Bonus <span style="font-size:10px;color:#6b776d">(Pay Now option only)</span></td><td>1</td><td style="text-align:right;white-space:nowrap"><del style="color:#78847b;font-size:11px">Rp 275.000</del><br><strong style="color:#237345">FREE*</strong></td></tr>`;
     const invoiceFoot=isSpecialMonthly
       ? "Monthly rate selected by the participant. Total payment covers 3 months. This is a registration invoice / payment request, not a tax invoice."
@@ -9363,7 +9364,7 @@ function openTrainingPackageModal(){
         "Email: "+details.email,"Nomor HP: "+details.phone,
         ...(pkg.billingType==="monthly"
           ? ["Program: Special 3 Months Class Program","Rate per month: Rp "+pkg.monthlyRate.toLocaleString("id-ID"),"Duration: 3 months","Total payment: Rp "+pkg.amount.toLocaleString("id-ID")]
-          : ["Kelas: "+item.label+" — "+item.title,"Paket: "+pkg.label,"Venue: "+pkg.venueLabel,"Jumlah peserta: "+pkg.participantCount+" orang","Harga per orang: Rp "+pkg.unitAmount.toLocaleString("id-ID"),"Jumlah meet: "+pkg.meets,"Total pembayaran: Rp "+pkg.amount.toLocaleString("id-ID")]),
+          : ["Kelas: "+item.label+" — "+item.title,"Paket: "+pkg.label,"Venue: "+pkg.venueLabel,"Jumlah orang dalam kelas: "+pkg.participantCount+" orang","Harga per orang: Rp "+pkg.unitAmount.toLocaleString("id-ID"),"Jumlah meet: "+pkg.meets,"Total pembayaran: Rp "+pkg.amount.toLocaleString("id-ID")]),
         "Tanggal rencana pembayaran: "+trainingDateLabel(due),"Status: BELUM BAYAR — PAY LATER","",
         "Mohon konfirmasi pendaftaran saya dan informasi selanjutnya. Terima kasih."
       ].join("\n");
@@ -9452,7 +9453,7 @@ function openTrainingPackageModal(){
         "Nomor HP: "+details.phone,
         ...(pkg.billingType==="monthly"
           ? ["Program: Special 3 Months Class Program","Class: Intermediate Class 03",...(pkg.monthNumber ? ["Invoice month: "+pkg.monthNumber] : []),"Monthly donation: Rp "+pkg.monthlyRate.toLocaleString("id-ID"),"Duration: 3 months · 3 hours per session","Amount paid: Rp "+pkg.amount.toLocaleString("id-ID")]
-          : ["Kelas: "+item.label+" — "+item.title,"Paket: "+pkg.label,"Venue: "+pkg.venueLabel,"Jumlah peserta: "+pkg.participantCount+" orang","Harga per orang: Rp "+pkg.unitAmount.toLocaleString("id-ID"),"Jumlah meet: "+pkg.meets,"Total dibayar: Rp "+pkg.amount.toLocaleString("id-ID"),"Bonus jersey: "+jersey.type,"Ukuran jersey: "+jersey.size]),
+          : ["Kelas: "+item.label+" — "+item.title,"Paket: "+pkg.label,"Venue: "+pkg.venueLabel,"Jumlah orang dalam kelas: "+pkg.participantCount+" orang","Harga per orang: Rp "+pkg.unitAmount.toLocaleString("id-ID"),"Jumlah meet: "+pkg.meets,"Total dibayar: Rp "+pkg.amount.toLocaleString("id-ID"),"Bonus jersey: "+jersey.type,"Ukuran jersey: "+jersey.size]),
         "",
         "Mohon konfirmasi pembayaran dan pendaftaran saya. Terima kasih."
       ].join("\n");
