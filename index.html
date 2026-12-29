@@ -8926,9 +8926,11 @@ function openTrainingPackageModal(){
                   <strong>SPECIAL 3 MONTHS CLASS PROGRAM</strong>
                   <div class="training-special-rate">
                     <span>MONTHLY DONATION — YOU CHOOSE</span>
-                    <b>Rp 300.000+</b>
+                    <b>Rp 500.000+</b>
                     <small>PER MONTH · 3 SEPARATE INVOICES</small>
+                    <small>MINIMUM Rp 500.000 / MONTH · FIRST 2 MONTHS MINIMUM Rp 1.000.000</small>
                     <small>INTERMEDIATE CLASS 03 · 6 PARTICIPANTS · 2 HOURS / SESSION</small>
+                    <small>FREE MABAR UNLIMITED TIMES EVERY MONTH</small>
                   </div>
                   <div class="training-special-action-row">
                     <button type="button" class="training-special-book" data-training-special="3-months" ${GMTC_SPECIAL_3M_FULL.toLowerCase()==="yes" ? "disabled" : ""}>
@@ -9020,21 +9022,21 @@ function openTrainingPackageModal(){
           <div class="training-eyebrow" style="text-align:left">STEP 2 · PARTICIPANT INFORMATION</div>
           <h3>Special 3 Months Class Program</h3>
           <p><strong>Intermediate Class 03</strong><br>Special learning experience · Maximum 6 participants · Once a week · 3 hours per session.</p>
-          <p>Choose your donation separately for each month. Minimum donation is Rp 300.000 per month. Each month will receive its own invoice; no accumulated invoice or carry-forward credit.</p>
+          <p>Choose your donation separately for each month. Minimum donation is Rp 500.000 per month (minimum Rp 1.000.000 for the first two months). Each month will receive its own invoice; no accumulated invoice or carry-forward credit. This program also includes unlimited free Mabar sessions every month.</p>
           <form class="training-form" id="trainingSpecialJoinForm">
             ${[1,2,3].map(month=>`
               <div class="training-donation-month">
                 <label for="trainingDonationChoice${month}">${["1ST","2ND","3RD"][month-1]} MONTH DONATION</label>
                 <select id="trainingDonationChoice${month}" name="donationChoice${month}" required>
                   <option value="" selected disabled>Masukkan donasi jumlah lain</option>
-                  <option value="300000">Rp 300.000</option>
+                  
                   <option value="500000">Rp 500.000</option>
                   <option value="650000">Rp 650.000</option>
                   <option value="1000000">Rp 1.000.000</option>
                   <option value="1700000">Rp 1.700.000</option>
                   <option value="custom">Isi nominal sendiri</option>
                 </select>
-                <input name="donationCustom${month}" type="number" inputmode="numeric" min="300000" step="1000" placeholder="Enter amount (minimum Rp 300.000)" hidden>
+                <input name="donationCustom${month}" type="number" inputmode="numeric" min="500000" step="1000" placeholder="Enter amount (minimum Rp 500.000)" hidden>
               </div>`).join("")}
             <label>Full name<input name="fullName" type="text" autocomplete="name" required maxlength="100" placeholder="Your full name"></label>
             <label>Address<input name="address" type="text" autocomplete="street-address" required maxlength="220" placeholder="Street, city, province"></label>
@@ -9065,13 +9067,13 @@ function openTrainingPackageModal(){
         const choice=String(values.get("donationChoice"+month)||"");
         return choice==="custom" ? Number(values.get("donationCustom"+month)) : Number(choice);
       });
-      const invalidIndex=donations.findIndex(amount=>!Number.isSafeInteger(amount)||amount<300000);
+      const invalidIndex=donations.findIndex(amount=>!Number.isSafeInteger(amount)||amount<500000);
       if(invalidIndex!==-1){
         const month=invalidIndex+1;
         const custom=form.querySelector('[name="donationCustom'+month+'"]');
         custom.hidden=false;
         custom.required=true;
-        custom.setCustomValidity("Each monthly donation must be at least Rp 300.000.");
+        custom.setCustomValidity("Each monthly donation must be at least Rp 500.000.");
         custom.reportValidity();
         return;
       }
@@ -9102,7 +9104,7 @@ function openTrainingPackageModal(){
         <div class="training-special-invoice-intro">
           <div class="training-eyebrow">SPECIAL 3 MONTHS CLASS PROGRAM</div>
           <h3>Three Separate Monthly Invoices</h3>
-          <p>All three monthly invoices are issued together. Each month is billed independently, with a minimum donation of Rp 300.000. No accumulated invoice and no credit carried forward.</p>
+          <p>All three monthly invoices are issued together. Each month is billed independently, with a minimum donation of Rp 500.000 (minimum Rp 1.000.000 for the first two months). No accumulated invoice and no credit carried forward. This program includes unlimited free Mabar sessions every month.</p>
           <div class="training-special-program-meta">INTERMEDIATE CLASS 03 · MAXIMUM 6 PARTICIPANTS · ONCE A WEEK · 4 SESSIONS PER MONTH · 3 HOURS PER SESSION</div>
           <button type="button" class="training-invoice-print training-special-print-all" id="trainingSpecialPrintAll">PRINT ALL 3 INVOICES</button>
         </div>
@@ -9124,10 +9126,10 @@ function openTrainingPackageModal(){
               <strong>PROGRAM SCHEDULE &amp; ATTENDANCE TERMS</strong><br>
               • Program duration: 3 months.<br>
               • Each month consists of 4 sessions (once a week). Each session is 3 hours.<br>
-              • Maximum 6 participants in this special class.<br>
+              • Maximum 6 participants in this special class.<br>              • Unlimited free Mabar sessions every month during the program.<br>
               • All bookings are final. Paid donations are non-refundable.<br>
               • Rescheduling is not permitted. If a participant does not attend a scheduled session, that session is forfeited and cannot be replaced, carried forward, or refunded.<br>
-              • This invoice covers Month ${invoice.month} only. Each month's donation is independent and must be at least Rp 300.000.<br><br>
+              • This invoice covers Month ${invoice.month} only. Each month's donation is independent and must be at least Rp 500.000.<br><br>
               This is a registration invoice / payment request, not a tax invoice.
             </div>
             <div class="training-special-month-actions">
@@ -9257,7 +9259,9 @@ function openTrainingPackageModal(){
         "Durasi program: 3 bulan",
         "Jadwal: 1 kali seminggu · 4 sesi per bulan",
         "Durasi setiap sesi: 3 jam",
-        "Maksimal peserta: 6 orang","",
+        "Maksimal peserta: 6 orang",
+        "Benefit: Free Mabar unlimited times every month",
+        "Minimum donasi: Rp 500.000 per bulan; minimum Rp 1.000.000 untuk dua bulan pertama","",
         "DATA PESERTA",
         "Nama: "+details.fullName,
         "Alamat: "+details.address,
